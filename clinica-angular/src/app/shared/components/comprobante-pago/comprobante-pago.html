@@ -1,0 +1,45 @@
+@let c = pago();
+
+<section [class.imprimir-area]="imprimiendo()" class="box comprobante">
+  <div class="comprobante-cabecera">
+    <div>
+      <h2>Clínica InnovaSalud</h2>
+      <p>Comprobante de pago (entorno de pruebas)</p>
+    </div>
+    <strong class="comprobante-codigo">{{ c.codigoComprobante }}</strong>
+  </div>
+
+  <dl class="atencion-datos atencion-resumen">
+    <div>
+      <dt>Paciente</dt>
+      <dd>{{ c.pacienteNombre }}</dd>
+    </div>
+    <div>
+      <dt>Servicio</dt>
+      <dd>{{ c.servicioNombre }}</dd>
+    </div>
+    <div>
+      <dt>Profesional</dt>
+      <dd>{{ c.medicoNombre }}</dd>
+    </div>
+    <div>
+      <dt>Fecha de la cita</dt>
+      <dd>{{ c.fechaHoraCita | fechaHora }} · {{ c.sede || 'Por confirmar' }}</dd>
+    </div>
+    <div>
+      <dt>Método de pago</dt>
+      <dd>{{ etiquetaMetodo(c.metodo) }}</dd>
+    </div>
+    <div>
+      <dt>Fecha de pago</dt>
+      <dd>{{ c.fechaPago ? (c.fechaPago | fechaHora) : '—' }}</dd>
+    </div>
+  </dl>
+
+  <p class="comprobante-total">Total pagado: S/ {{ c.monto.toFixed(2) }}</p>
+
+  <div class="acciones sin-impresion">
+    <button (click)="imprimir()" class="btn" type="button">Imprimir</button>
+    <button (click)="cerrar.emit()" class="btn btn-secundario" type="button">Cerrar</button>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+.celda-acciones {
+  display: table-cell;
+  width: 1%;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.celda-acciones .btn {
+  display: block;
+  box-sizing: border-box;
+  width: 150px;
+  min-height: 36px;
+  margin: 0 0 6px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.celda-acciones .btn:last-child {
+  margin-bottom: 0;
+}
+
+.celda-acciones .btn-secundario {
+  border-color: currentColor;
+}
+
+@media (max-width: 600px) {
+  .celda-acciones .btn {
+    width: 130px;
+  }
+}

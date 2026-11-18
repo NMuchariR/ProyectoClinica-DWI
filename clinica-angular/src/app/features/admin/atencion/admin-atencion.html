@@ -1,0 +1,127 @@
+<main class="main">
+  <header class="head">
+    <h1>{{ atencion() ? 'Atención médica' : 'Registrar atención' }}</h1>
+    <p>Registra el diagnóstico, el tratamiento y la receta de la cita.</p>
+  </header>
+
+  @if (cargando()) {
+  <p class="vacio">Cargando...</p>
+  } @else if (!reserva()) {
+  <section class="box">
+    <p class="error" role="alert">{{ error() }}</p>
+    <a class="btn btn-secundario" routerLink="/admin/reservas">Volver a la agenda</a>
+  </section>
+  } @else {
+  @let cita = reserva()!;
+
+  <section class="box">
+    <h2 class="titulo-form">Datos de la cita</h2>
+    <dl class="atencion-datos atencion-resumen">
+      <div>
+        <dt>Paciente</dt>
+        <dd>{{ cita.pacienteNombre }} · {{ cita.pacienteCorreo }}</dd>
+      </div>
+      <div>
+        <dt>Servicio</dt>
+        <dd>{{ cita.servicioNombre }}</dd>
+      </div>
+      <div>
+        <dt>Profesional</dt>
+        <dd>{{ cita.medicoNombre }}{{ cita.medicoEspecialidad ? ' · ' + cita.medicoEspecialidad : '' }}</dd>
+      </div>
+      <div>
+        <dt>Fecha y sede</dt>
+        <dd>{{ cita.fechaHora | fechaHora }} · {{ cita.sede || 'Por confirmar' }}</dd>
+      </div>
+      <div>
+        <dt>Motivo de consulta</dt>
+        <dd>{{ cita.motivoConsulta || 'No especificado' }}</dd>
+      </div>
+      <div>
+        <dt>Estado</dt>
+        <dd>
+          <app-estado-reserva [estado]="cita.estado" />
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="box atencion-formulario">
+    <h2 class="titulo-form">{{ atencion() ? 'Editar atención' : 'Registro de la atención' }}</h2>
+
+    @if (puedeRegistrar()) {
+    <form (ngSubmit)="guardar()" [formGroup]="formulario" class="form-servicio" novalidate>
+      <div class="campo campo-ancho">
+        <label for="atencion-diagnostico">Diagnóstico *</label>
+        <textarea
+          [attr.aria-invalid]="!!mensajeError('diagnostico')"
+          formControlName="diagnostico"
+          id="atencion-diagnostico"
+          rows="3"
+        ></textarea>
+        @if (mensajeError('diagnostico')) {
+        <span class="error-campo">{{ mensajeError('diagnostico') }}</span>
+        }
+      </div>
+
+      <div class="campo campo-ancho">
+        <label for="atencion-tratamiento">Tratamiento e indicaciones *</label>
+        <textarea
+          [attr.aria-invalid]="!!mensajeError('tratamiento')"
+          formControlName="tratamiento"
+          id="atencion-tratamiento"
+          rows="4"
+        ></textarea>
+        @if (mensajeError('tratamiento')) {
+        <span class="error-campo">{{ mensajeError('tratamiento') }}</span>
+        }
+      </div>
+
+      <div class="campo campo-ancho">
+        <label for="atencion-receta">Receta (opcional)</label>
+        <textarea
+          [attr.aria-invalid]="!!mensajeError('receta')"
+          formControlName="receta"
+          id="atencion-receta"
+          placeholder="Medicamento, dosis y duración"
+          rows="4"
+        ></textarea>
+        @if (mensajeError('receta')) {
+        <span class="error-campo">{{ mensajeError('receta') }}</span>
+        }
+      </div>
+
+      <div class="campo campo-ancho">
+        <label for="atencion-observaciones">Observaciones (opcional)</label>
+        <textarea
+          [attr.aria-invalid]="!!mensajeError('observaciones')"
+          formControlName="observaciones"
+          id="atencion-observaciones"
+          rows="2"
+        ></textarea>
+        @if (mensajeError('observaciones')) {
+        <span class="error-campo">{{ mensajeError('observaciones') }}</span>
+        }
+      </div>
+
+      <div class="acciones campo-ancho">
+        <button [disabled]="guardando()" class="btn" type="submit">
+          {{ guardando() ? 'Guardando...' : atencion() ? 'Guardar cambios' : 'Registrar atención' }}
+        </button>
+        <a class="btn btn-secundario" routerLink="/admin/reservas">Volver a la agenda</a>
+      </div>
+    </form>
+
+    @if (mensaje()) {
+    <p class="exito" role="status">{{ mensaje() }}</p>
+    }
+    @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+    }
+    } @else {
+    <p class="aviso-bloqueo">{{ motivoBloqueo() }}</p>
+    <a class="btn btn-secundario" routerLink="/admin/reservas">Volver a la agenda</a>
+    }
+  </section>
+  }
+</main>

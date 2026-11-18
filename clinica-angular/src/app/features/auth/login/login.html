@@ -1,0 +1,36 @@
+<div class="login">
+  <div class="side">
+    <div class="icon">+</div>
+    <div class="logo">Clínica InnovaSalud</div>
+    <p>Tu salud, en buenas manos. Reserva y gestiona tus citas desde un solo lugar.</p>
+  </div>
+
+  <div class="main">
+    <div class="card box">
+      <h1 class="title">Iniciar sesión</h1>
+      <p class="sub">Ingresa con tu correo y contraseña</p>
+
+      <form (ngSubmit)="iniciarSesion()" [formGroup]="formulario" class="form" novalidate>
+        <label>Correo</label>
+        <input formControlName="correo" type="email" />
+        @if (errores().correo) {
+        <span class="error-campo">{{ errores().correo }}</span>
+        }
+
+        <label>Contraseña</label>
+        <input formControlName="password" type="password" />
+        @if (errores().password) {
+        <span class="error-campo">{{ errores().password }}</span>
+        }
+
+        @if (error()) {
+        <p class="error">{{ error() }}</p>
+        }
+
+        <button class="btn" type="submit">Iniciar sesión</button>
+      </form>
+
+      <a class="link" routerLink="/registro">¿No tienes cuenta? Crea una aquí</a>
+    </div>
+  </div>
+</div>

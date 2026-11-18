@@ -1,0 +1,94 @@
+@let datos = reporte();
+
+<div class="main">
+  <div class="head">
+    <h1>Panel de administrador</h1>
+    <p>Resumen general de la clínica.</p>
+  </div>
+
+  @if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+  <p class="vacio">Cargando estadísticas...</p>
+  } @else if (datos) {
+  <div class="grid">
+    <a class="tarjeta-enlace" routerLink="/admin/reservas">
+      <app-card [valor]="citasHoy()" titulo="Citas de hoy">
+        <p class="tarjeta-pie">Ver agenda →</p>
+      </app-card>
+    </a>
+    <a class="tarjeta-enlace" routerLink="/admin/reservas">
+      <app-card [valor]="pendientesPorAtender()" titulo="Pendientes por atender">
+        <p class="tarjeta-pie">Registrar atenciones →</p>
+      </app-card>
+    </a>
+    <a class="tarjeta-enlace" routerLink="/admin/historial">
+      <app-card [valor]="atenciones()" titulo="Atenciones registradas">
+        <p class="tarjeta-pie">Ver historial →</p>
+      </app-card>
+    </a>
+    <a class="tarjeta-enlace" routerLink="/admin/pagos">
+      <app-card [valor]="recaudado()" titulo="Recaudado">
+        <p class="tarjeta-pie">Ver pagos →</p>
+      </app-card>
+    </a>
+    <a class="tarjeta-enlace" routerLink="/admin/pagos">
+      <app-card [valor]="porCobrar()" titulo="Por cobrar">
+        <p class="tarjeta-pie">Gestionar cobros →</p>
+      </app-card>
+    </a>
+    <a class="tarjeta-enlace" routerLink="/admin/reservas">
+      <app-card [valor]="totalReservas()" titulo="Total de reservas">
+        <p class="tarjeta-pie">Ver todas →</p>
+      </app-card>
+    </a>
+  </div>
+
+  <div class="graficos">
+    <div class="box">
+      <h2 class="titulo-form">Reservas por servicio</h2>
+
+      @if (datos.porServicio.length === 0) {
+      <p class="vacio">Aún no hay reservas registradas.</p>
+      } @else {
+      <div class="barras">
+        @for (servicio of datos.porServicio; track servicio.etiqueta) {
+        <div class="barra-fila">
+          <span class="barra-nombre">{{ servicio.etiqueta }}</span>
+          <div class="barra-fondo">
+            <div
+              [style.width.%]="(servicio.total / maximoServicio()) * 100"
+              class="barra-relleno"
+            ></div>
+          </div>
+          <span class="barra-total">{{ servicio.total }}</span>
+        </div>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="box">
+      <h2 class="titulo-form">Reservas por estado</h2>
+
+      @if (porEstado().length === 0) {
+      <p class="vacio">Aún no hay reservas registradas.</p>
+      } @else {
+      <div class="barras">
+        @for (estado of porEstado(); track estado.etiqueta) {
+        <div class="barra-fila">
+          <span class="barra-nombre">{{ estado.etiqueta }}</span>
+          <div class="barra-fondo">
+            <div [style.width.%]="(estado.total / maximoEstado()) * 100" class="barra-relleno"></div>
+          </div>
+          <span class="barra-total">{{ estado.total }}</span>
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+  }
+</div>

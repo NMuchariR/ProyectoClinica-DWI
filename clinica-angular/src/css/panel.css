@@ -1,0 +1,71 @@
+.barras {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.barra-fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.barra-nombre {
+  width: 180px;
+  font-size: 14px;
+}
+
+.barra-fondo {
+  flex: 1;
+  background: #F1E4DC;
+  border-radius: 8px;
+  height: 16px;
+  overflow: hidden;
+}
+
+.barra-relleno {
+  height: 100%;
+  background: linear-gradient(90deg, #B3283D, #8C1F30);
+  border-radius: 8px;
+}
+
+.barra-total {
+  width: 30px;
+  text-align: right;
+  font-weight: bold;
+  color: #B3283D;
+}
+
+.tarjeta-enlace {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tarjeta-enlace .card {
+  height: 100%;
+}
+
+.tarjeta-enlace:focus-visible {
+  outline: 3px solid #B3283D;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.tarjeta-pie {
+  margin-top: 8px;
+  color: #8A8078;
+  font-size: 13px;
+}
+
+.graficos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 480px) {
+  .graficos {
+    grid-template-columns: 1fr;
+  }
+}

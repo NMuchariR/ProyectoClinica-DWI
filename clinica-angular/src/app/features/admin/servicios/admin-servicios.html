@@ -1,0 +1,122 @@
+<div class="main">
+  <div class="head">
+    <h1>Gestión de servicios</h1>
+  </div>
+
+  <div class="box">
+    <h2 class="titulo-form">
+      {{ editandoId() ? 'Editar servicio' : 'Nuevo servicio' }}
+    </h2>
+
+    <form (ngSubmit)="guardar()" [formGroup]="formulario" class="form-servicio" novalidate>
+      <div class="campo">
+        <label>Nombre</label>
+        <input formControlName="nombre" type="text" />
+        @if (errores().nombre) {
+        <span class="error-campo">{{ errores().nombre }}</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label>Precio (S/)</label>
+        <input formControlName="precio" step="0.01" type="number" />
+        @if (errores().precio) {
+        <span class="error-campo">{{ errores().precio }}</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label>Especialidad</label>
+        <input formControlName="especialidad" type="text" />
+        @if (errores().especialidad) {
+        <span class="error-campo">{{ errores().especialidad }}</span>
+        }
+      </div>
+
+      <div class="campo">
+        <label>Duración (minutos)</label>
+        <input formControlName="duracionMinutos" type="number" />
+        @if (errores().duracionMinutos) {
+        <span class="error-campo">{{ errores().duracionMinutos }}</span>
+        }
+      </div>
+
+      <div class="campo campo-check">
+        <label>
+          <input formControlName="activo" type="checkbox" />
+          Servicio activo
+        </label>
+      </div>
+
+      <div class="campo campo-ancho">
+        <label>Descripción</label>
+        <textarea formControlName="descripcion" rows="3"></textarea>
+        @if (errores().descripcion) {
+        <span class="error-campo">{{ errores().descripcion }}</span>
+        }
+      </div>
+
+      <div class="acciones campo-ancho">
+        <button class="btn" type="submit">
+          {{ editandoId() ? 'Guardar cambios' : 'Crear servicio' }}
+        </button>
+        @if (editandoId()) {
+        <button (click)="cancelarEdicion()" class="btn btn-secundario" type="button">
+          Cancelar
+        </button>
+        }
+      </div>
+    </form>
+  </div>
+
+  @if (mensaje()) {
+  <p class="exito">{{ mensaje() }}</p>
+  }
+  @if (error()) {
+  <p class="error">{{ error() }}</p>
+  }
+
+  <div class="box tabla-scroll" style="margin-top: 24px">
+    <table>
+      <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Especialidad</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Duración</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+      @for (servicio of servicios(); track servicio.id) {
+      <tr>
+        <td>{{ servicio.nombre }}</td>
+        <td>{{ servicio.especialidad || 'Sin configurar' }}</td>
+        <td>{{ servicio.descripcion }}</td>
+        <td>S/ {{ servicio.precio.toFixed(2) }}</td>
+        <td>{{ servicio.duracionMinutos }} min</td>
+        <td>
+              <span
+                [class.activo]="servicio.activo"
+                [class.inactivo]="!servicio.activo"
+                class="estado"
+              >
+                {{ servicio.activo ? 'Activo' : 'Inactivo' }}
+              </span>
+        </td>
+        <td class="celda-acciones">
+          <button (click)="empezarEdicion(servicio)" class="btn btn-chico" type="button">
+            Editar
+          </button>
+          <button (click)="eliminar(servicio)" class="btn btn-chico btn-secundario" type="button">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+      }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+<div class="dash">
+  @if (sesion) {
+  <app-nav [nombre]="sesion.nombre + ' ' + sesion.apellido" [rol]="sesion.rol" />
+  }
+  <router-outlet />
+</div>

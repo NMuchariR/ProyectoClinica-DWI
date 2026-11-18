@@ -1,0 +1,108 @@
+<main class="main">
+  <header class="head calendario-cabecera">
+    <div>
+      <h1>Calendario de citas</h1>
+      <p>Consulta tus citas programadas y las reservas de otros días.</p>
+    </div>
+    <a class="btn" routerLink="/paciente/reservas">Reservar una cita</a>
+  </header>
+
+  @if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="calendario-layout">
+    <section aria-label="Calendario mensual" class="box calendario-mes">
+      <div class="calendario-navegacion">
+        <button
+          (click)="cambiarMes(-1)"
+          aria-label="Mes anterior"
+          class="btn btn-secundario calendario-flecha"
+          type="button"
+        >‹
+        </button>
+        <h2>{{ tituloMes() }}</h2>
+        <button
+          (click)="cambiarMes(1)"
+          aria-label="Mes siguiente"
+          class="btn btn-secundario calendario-flecha"
+          type="button"
+        >›
+        </button>
+      </div>
+
+      <div class="calendario-cuadricula">
+        @for (nombreDia of diasSemana; track nombreDia) {
+        <span class="calendario-dia-semana">{{ nombreDia }}</span>
+        }
+        @for (dia of dias(); track $index) {
+        @if (dia) {
+        <button
+          (click)="elegirDia(dia.clave)"
+          [attr.aria-label]="dia.numero + ', ' + dia.total + ' citas'"
+          [attr.aria-pressed]="fechaElegida() === dia.clave"
+          [class.hoy]="hoy === dia.clave"
+          [class.seleccionado]="fechaElegida() === dia.clave"
+          class="calendario-dia"
+          type="button"
+        >
+          <span>{{ dia.numero }}</span>
+          @if (dia.total > 0) {
+          <span [class.cancelada]="!dia.tienePendientes" class="calendario-marca">{{ dia.total }}</span>
+          }
+        </button>
+        } @else {
+        <span class="calendario-vacio"></span>
+        }
+        }
+      </div>
+
+      <div class="calendario-leyenda">
+        <span><i></i> Día con cita registrada</span>
+        <span><i class="cancelada"></i> Solo citas canceladas</span>
+      </div>
+    </section>
+
+    <aside class="box calendario-detalle">
+      <p class="reserva-etiqueta">CITAS DEL DÍA</p>
+      <h2>{{ tituloDia() }}</h2>
+      @if (reservasDelDia().length === 0) {
+      <p class="vacio">No tienes citas registradas para este día.</p>
+      } @else {
+      <div class="calendario-lista">
+        @for (reserva of reservasDelDia(); track reserva.id) {
+        <article class="calendario-cita">
+          <strong>{{ horaDe(reserva.fechaHora) }}</strong>
+          <div>
+            <h3>{{ reserva.servicioNombre }}</h3>
+            <p>{{ reserva.medicoNombre }} · {{ reserva.medicoEspecialidad || 'Consulta' }}</p>
+            @if (reserva.sede) {
+            <p>{{ reserva.sede }}</p>
+            }
+            <p>{{ reserva.fechaHora | fechaHora }}</p>
+            <app-estado-reserva [estado]="reserva.estado" />
+          </div>
+        </article>
+        }
+      </div>
+      }
+    </aside>
+  </div>
+
+  <section class="box calendario-proximas">
+    <h2 class="titulo-form">Próximas citas</h2>
+    @if (proximasCitas().length === 0) {
+    <p class="vacio">No tienes citas próximas. Puedes reservar desde aquí.</p>
+    } @else {
+    <div class="calendario-lista-proximas">
+      @for (reserva of proximasCitas(); track reserva.id) {
+      <button (click)="irACita(reserva)" class="calendario-proxima" type="button">
+        <span>{{ reserva.fechaHora | fechaHora }}</span>
+        <strong>{{ reserva.servicioNombre }} · {{ reserva.medicoNombre }} · {{ reserva.sede || 'Sede por confirmar'
+          }}</strong>
+      </button>
+      }
+    </div>
+    }
+  </section>
+</main>

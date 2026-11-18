@@ -1,0 +1,219 @@
+@let v = valores();
+@let enEdicion = editando();
+@let visibles = reservasVisibles();
+
+<main class="main">
+  <header class="head">
+    <h1>Agenda de citas</h1>
+    <p>Agenda citas para pacientes, modifica horarios o cancela reservas.</p>
+  </header>
+
+  @if (mensaje()) {
+  <p class="exito" role="status">{{ mensaje() }}</p>
+  }
+  @if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <section class="box reserva-panel">
+    <div class="reserva-titulo">
+      <div>
+        <span class="reserva-etiqueta">{{ enEdicion ? 'MODIFICAR CITA' : 'NUEVA CITA' }}</span>
+        <h2 class="titulo-form">
+          {{ enEdicion ? 'Cita de ' + enEdicion.pacienteNombre : 'Agendar cita para un paciente' }}
+        </h2>
+        <p>Los horarios y profesionales se muestran según su disponibilidad.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="guardar()" [formGroup]="formulario" class="form-servicio" novalidate>
+      @if (!enEdicion) {
+      <div class="campo campo-ancho">
+        <label for="paciente-cita">Paciente</label>
+        <select formControlName="pacienteId" id="paciente-cita">
+          <option value="">-- Selecciona un paciente --</option>
+          @for (usuario of usuarios(); track usuario.id) {
+          <option [value]="usuario.id">{{ usuario.nombre }} {{ usuario.apellido }} · {{ usuario.correo }}</option>
+          }
+        </select>
+      </div>
+      }
+
+      <div class="campo">
+        <label for="admin-servicio">Servicio</label>
+        <select formControlName="servicioId" id="admin-servicio">
+          <option value="">-- Selecciona un servicio --</option>
+          @for (servicio of servicios(); track servicio.id) {
+          <option [value]="servicio.id">{{ servicio.nombre }} · {{ servicio.duracionMinutos }} min · S/ {{
+            servicio.precio.toFixed(2) }}
+          </option>
+          }
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="admin-sede">Sede de atención</label>
+        <select formControlName="sede" id="admin-sede">
+          <option value="">-- Selecciona una sede --</option>
+          @for (item of sedes(); track item) {
+          <option [value]="item">{{ item }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="campo campo-ancho">
+        <label for="admin-fecha">Fecha</label>
+        <input [min]="fechaMinima" formControlName="fecha" id="admin-fecha" type="date" />
+      </div>
+
+      @if (v.sede && v.servicioId && v.fecha) {
+      <div class="campo campo-ancho">
+        <span class="campo-label">Horarios disponibles</span>
+        @if (horarios().buscando) {
+        <p class="reserva-ayuda">Consultando horarios...</p>
+        } @else if (horarios().items.length) {
+        <div aria-label="Horarios disponibles" class="reserva-horarios" role="group">
+          @for (hora of horarios().items; track hora) {
+          @let visible = horaCorta(hora);
+          <button
+            (click)="elegirHora(visible)"
+            [attr.aria-pressed]="v.hora === visible"
+            [class.seleccionada]="v.hora === visible"
+            class="reserva-hora"
+            type="button"
+          >
+            {{ visible }}
+          </button>
+          }
+        </div>
+        } @else {
+        <p class="reserva-ayuda">No hay horarios disponibles para esa fecha.</p>
+        }
+      </div>
+      }
+
+      @if (v.hora) {
+      <div class="campo campo-ancho">
+        <label for="admin-medico">Profesional para las {{ v.hora }}</label>
+        <select
+          [attr.disabled]="disponibilidad().buscando ? '' : null"
+          formControlName="medicoId"
+          id="admin-medico"
+        >
+          <option value="">{{ disponibilidad().buscando ? 'Consultando disponibilidad...' : '-- Selecciona un
+            profesional --' }}
+          </option>
+          @for (medico of disponibilidad().items; track medico.id) {
+          <option [value]="medico.id">{{ medico.nombre }}</option>
+          }
+        </select>
+      </div>
+      }
+
+      <div class="campo campo-ancho">
+        <label for="admin-motivo">Motivo de la consulta</label>
+        <textarea formControlName="motivoConsulta" id="admin-motivo" maxlength="500" rows="3"></textarea>
+      </div>
+
+      <div class="acciones campo-ancho">
+        <button [disabled]="guardando()" class="btn" type="submit">
+          {{ guardando() ? 'Guardando...' : enEdicion ? 'Guardar cambios' : 'Agendar cita' }}
+        </button>
+        @if (enEdicion) {
+        <button (click)="iniciarNueva()" class="btn btn-secundario" type="button">
+          Dejar de editar
+        </button>
+        }
+      </div>
+    </form>
+  </section>
+
+  <section class="box tabla-scroll reserva-historial">
+    <div class="admin-citas-cabecera">
+      <div>
+        <h2 class="titulo-form">
+          {{ consulta() ? 'Citas del paciente' : 'Últimos agendamientos' }}
+        </h2>
+        <p>
+          {{
+          consulta()
+          ? 'Resultados que coinciden con el nombre o correo del paciente.'
+          : 'Las 10 citas agendadas más recientemente.'
+          }}
+        </p>
+      </div>
+      <div class="campo admin-busqueda">
+        <label for="buscar-paciente-citas">Buscar paciente</label>
+        <input
+          [formControl]="busqueda"
+          id="buscar-paciente-citas"
+          placeholder="Nombre, apellido o correo"
+          type="search"
+        />
+      </div>
+    </div>
+
+    @if (visibles.length === 0) {
+    <p class="vacio">
+      {{
+      consulta()
+      ? 'No se encontraron citas para ese paciente.'
+      : 'Aún no hay citas registradas.'
+      }}
+    </p>
+    } @else {
+    @if (consulta()) {
+    <p class="admin-citas-cantidad">
+      {{ visibles.length }} cita{{ visibles.length === 1 ? '' : 's' }} encontrada{{ visibles.length === 1 ? '' : 's' }}.
+    </p>
+    }
+    <table>
+      <thead>
+      <tr>
+        <th>Paciente</th>
+        <th>Servicio</th>
+        <th>Profesional</th>
+        <th>Sede</th>
+        <th>Fecha de cita</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+      @for (reserva of visibles; track reserva.id) {
+      <tr>
+        <td>{{ reserva.pacienteNombre }}<br /><small>{{ reserva.pacienteCorreo }}</small></td>
+        <td>{{ reserva.servicioNombre }}</td>
+        <td>{{ reserva.medicoNombre || 'Sin asignar' }}</td>
+        <td>{{ reserva.sede || 'Por confirmar' }}</td>
+        <td>{{ reserva.fechaHora | fechaHora }}</td>
+        <td>
+          <app-estado-reserva [estado]="reserva.estado" />
+        </td>
+        <td class="celda-acciones">
+          @if (reserva.estado === 'PENDIENTE') {
+          @if (citaLlegada(reserva)) {
+          <a [routerLink]="['/admin/atencion', reserva.id]" class="btn btn-chico">
+            Registrar atención
+          </a>
+          } @else {
+          <button (click)="iniciarEdicion(reserva)" class="btn btn-chico" type="button">
+            Modificar
+          </button>
+          }
+          <button (click)="cancelarCita(reserva)" class="btn btn-chico btn-secundario" type="button">
+            Cancelar
+          </button>
+          } @else if (reserva.estado === 'ATENDIDA') {
+          <a [routerLink]="['/admin/atencion', reserva.id]" class="btn btn-chico btn-secundario">
+            Ver atención
+          </a>
+          }
+        </td>
+      </tr>
+      }
+      </tbody>
+    </table>
+    }
+  </section>
+</main>

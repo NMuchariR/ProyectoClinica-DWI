@@ -1,0 +1,29 @@
+@import './css/login.css';
+@import './css/register.css';
+@import './css/admin.css';
+@import './css/servicios.css';
+@import './css/reservas.css';
+@import './css/panel.css';
+@import './css/patient.css';
+@import './css/calendario.css';
+@import './css/historial.css';
+@import './css/temas.css';
+@import './css/app.css';
+@import './css/responsive.css';
+@import './css/pagos.css';
+@import './css/notificaciones.css';
+@import './css/acciones.css';
+
+app-root,
+app-panel-layout {
+  display: block;
+}
+
+app-nav,
+app-card {
+  display: contents;
+}
+
+router-outlet + * {
+  display: block;
+}

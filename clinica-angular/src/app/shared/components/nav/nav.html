@@ -1,0 +1,54 @@
+<button
+  (click)="alternarMenu()"
+  [attr.aria-expanded]="menuAbierto()"
+  [attr.aria-label]="menuAbierto() ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'"
+  aria-controls="menu-lateral"
+  class="menu-toggle"
+  type="button"
+>
+  <span aria-hidden="true">{{ menuAbierto() ? '×' : '☰' }}</span>
+</button>
+
+@if (menuAbierto()) {
+<button
+  (click)="cerrarMenu()"
+  aria-label="Cerrar menú de navegación"
+  class="menu-overlay"
+  type="button"
+></button>
+}
+
+<aside
+  [class.side-abierto]="menuAbierto()"
+  aria-label="Navegación principal"
+  class="side"
+  id="menu-lateral"
+>
+  <a (click)="cerrarMenu()" [routerLink]="rutaInicio()" class="logo">Clínica InnovaSalud</a>
+
+  <nav class="menu-nav">
+    @for (enlace of enlaces(); track enlace.ruta) {
+    <a
+      (click)="cerrarMenu()"
+      [routerLinkActiveOptions]="{ exact: enlace.exacto }"
+      [routerLink]="enlace.ruta"
+      class="menu-enlace"
+      routerLinkActive="activo"
+    >
+      {{ enlace.texto }}
+      @if (enlace.notificaciones && noLeidas() > 0) {
+      <span [attr.aria-label]="noLeidas() + ' sin leer'" class="insignia">{{
+        noLeidas() > 99 ? '99+' : noLeidas()
+      }}</span>
+      }
+    </a>
+    }
+  </nav>
+
+  <div class="user">
+    <div class="name">{{ nombre() }}</div>
+    <div class="role">{{ rol() }}</div>
+  </div>
+
+  <button (click)="salir()" class="btn" type="button">Cerrar sesión</button>
+</aside>

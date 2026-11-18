@@ -1,0 +1,66 @@
+<main class="main">
+  <header class="head">
+    <h1>Historial clínico</h1>
+    <p>Consulta y corrige las atenciones registradas a los pacientes.</p>
+  </header>
+
+  @if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <section class="box tabla-scroll">
+    <div class="campo admin-busqueda">
+      <label for="buscar-historial">Buscar paciente</label>
+      <input
+        [formControl]="busqueda"
+        id="buscar-historial"
+        placeholder="Nombre, apellido o correo"
+        type="search"
+      />
+    </div>
+
+    @if (cargando()) {
+    <p class="vacio">Cargando historial...</p>
+    } @else if (visibles().length === 0) {
+    <p class="vacio">
+      {{
+      busqueda.value
+      ? 'No se encontraron atenciones para ese paciente.'
+      : 'Aún no hay atenciones registradas. Regístralas desde la Agenda de citas.'
+      }}
+    </p>
+    } @else {
+    <table>
+      <thead>
+      <tr>
+        <th>Paciente</th>
+        <th>Servicio</th>
+        <th>Fecha de cita</th>
+        <th>Profesional</th>
+        <th>Diagnóstico</th>
+        <th>Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+      @for (atencion of visibles(); track atencion.id) {
+      <tr>
+        <td>{{ atencion.pacienteNombre }}<br /><small>{{ atencion.pacienteCorreo }}</small></td>
+        <td>{{ atencion.servicioNombre }}</td>
+        <td>{{ atencion.fechaHoraCita | fechaHora }}</td>
+        <td>{{ atencion.medicoNombre }}</td>
+        <td>{{ atencion.diagnostico }}</td>
+        <td class="celda-acciones">
+          <a
+            [routerLink]="['/admin/atencion', atencion.reservaId]"
+            class="btn btn-chico btn-secundario"
+          >
+            Ver / editar
+          </a>
+        </td>
+      </tr>
+      }
+      </tbody>
+    </table>
+    }
+  </section>
+</main>

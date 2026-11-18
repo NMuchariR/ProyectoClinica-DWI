@@ -1,0 +1,107 @@
+@let destacada = citaDestacada();
+@let pagosResumen = tarjetaPagos();
+@let atencionResumen = tarjetaAtencion();
+
+<main class="main paciente-inicio">
+  <header class="paciente-bienvenida">
+    <div>
+      <p class="paciente-etiqueta">INICIO / PACIENTE</p>
+      <h1>Hola, {{ nombre }}</h1>
+      <p>Consulta tus reservas y organiza tu próxima visita.</p>
+    </div>
+    <a class="btn" routerLink="/paciente/reservas">+ Reservar una cita</a>
+  </header>
+
+  @if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <section aria-label="Resumen de tu cuenta" class="paciente-resumen">
+    <a class="indicador-enlace" routerLink="/paciente/calendario">
+      <article class="box paciente-indicador">
+        <p>Próximas citas</p>
+        <strong>{{ proximasReservas().length }}</strong>
+        <span>{{ destacada ? (destacada.cita.fechaHora | fechaHora) : 'No tienes citas próximas' }}</span>
+      </article>
+    </a>
+    <a class="indicador-enlace" routerLink="/paciente/pagos">
+      <article class="box paciente-indicador">
+        <p>Por pagar</p>
+        <strong>{{ pagosResumen.valor }}</strong>
+        <span>{{ pagosResumen.detalle }}</span>
+      </article>
+    </a>
+    <a class="indicador-enlace" routerLink="/paciente/historial">
+      <article class="box paciente-indicador">
+        <p>Última atención</p>
+        <strong class="paciente-correo">{{ atencionResumen.valor }}</strong>
+        <span>{{ atencionResumen.detalle }}</span>
+      </article>
+    </a>
+    <a class="indicador-enlace" routerLink="/paciente/notificaciones">
+      <article class="box paciente-indicador">
+        <p>Sin leer</p>
+        <strong>{{ noLeidas() }}</strong>
+        <span>{{ noLeidas() === 0 ? 'No tienes avisos nuevos' : 'Notificaciones nuevas' }}</span>
+      </article>
+    </a>
+  </section>
+
+  <section class="paciente-destacado">
+    <article class="box paciente-proxima">
+      <h2>Tu próxima cita</h2>
+      @if (destacada) {
+      <div class="paciente-cita-detalle">
+        <div class="paciente-fecha">
+          <span>{{ destacada.mes }}</span>
+          <strong>{{ destacada.dia }}</strong>
+          <span>{{ destacada.diaSemana }}</span>
+        </div>
+        <div class="paciente-cita-info">
+          <h3>{{ destacada.cita.medicoNombre || 'Médico por asignar' }}</h3>
+          <p>{{ destacada.cita.medicoEspecialidad || 'Consulta médica' }} · {{ destacada.cita.servicioNombre }}</p>
+          <strong>{{ destacada.cita.fechaHora | fechaHora }}</strong>
+          @if (destacada.cita.sede) {
+          <p>{{ destacada.cita.sede }}</p>
+          }
+          @if (destacada.cita.motivoConsulta) {
+          <p class="paciente-motivo">Motivo: {{ destacada.cita.motivoConsulta }}</p>
+          }
+        </div>
+      </div>
+      } @else {
+      <div class="paciente-sin-cita">
+        <p>No tienes citas próximas. Cuando reserves, aquí verás los detalles de tu visita.</p>
+        <a class="btn btn-secundario" routerLink="/paciente/reservas">Ver disponibilidad</a>
+      </div>
+      }
+    </article>
+
+    <aside class="box paciente-atajo">
+      <p class="paciente-etiqueta">RESERVAS</p>
+      <h2>Encuentra un horario disponible</h2>
+      <p>Elige el servicio, la sede, el profesional y el horario que mejor te convenga.</p>
+      <a class="btn" routerLink="/paciente/reservas">Empezar una reserva</a>
+    </aside>
+  </section>
+
+  <section class="box paciente-historial">
+    <div class="paciente-seccion-cabecera">
+      <h2>Resumen de tus reservas</h2>
+      <a routerLink="/paciente/reservas">Ver todas →</a>
+    </div>
+    @if (citasRecientes().length === 0) {
+    <p class="vacio">Aún no tienes reservas registradas.</p>
+    } @else {
+    <div class="paciente-lista-reservas">
+      @for (reserva of citasRecientes(); track reserva.id) {
+      <div class="paciente-fila-reserva">
+        <span>{{ reserva.fechaHora | fechaHora }}</span>
+        <span>{{ reserva.medicoNombre || 'Médico por asignar' }} · {{ reserva.servicioNombre }}{{ reserva.sede ? ' · ' + reserva.sede : '' }}</span>
+        <app-estado-reserva [estado]="reserva.estado" />
+      </div>
+      }
+    </div>
+    }
+  </section>
+</main>

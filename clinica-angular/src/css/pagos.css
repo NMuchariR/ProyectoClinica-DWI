@@ -1,0 +1,140 @@
+.estado.pagado {
+  background: #E3F4E8;
+  color: #1F7A3E;
+}
+
+.estado.anulado {
+  background: #F1E4DC;
+  color: #8A8078;
+}
+
+.resumen-pagos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 16px;
+  color: #8A8078;
+}
+
+.resumen-pagos strong {
+  color: #B3283D;
+  font-size: 20px;
+}
+
+.metodos-pago {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 12px 0;
+  padding: 0;
+  border: 0;
+}
+
+.metodos-pago legend {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.metodo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.metodo input {
+  width: auto;
+}
+
+.nota-pruebas {
+  margin-bottom: 16px;
+  color: #8A8078;
+  font-size: 14px;
+}
+
+.comprobante {
+  margin-bottom: 16px;
+}
+
+.comprobante-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #F1E4DC;
+}
+
+.comprobante-cabecera h2 {
+  margin-bottom: 4px;
+  color: #B3283D;
+  font-size: 20px;
+}
+
+.comprobante-cabecera p {
+  color: #8A8078;
+  font-size: 14px;
+}
+
+.comprobante-codigo {
+  font-size: 18px;
+}
+
+.comprobante-total {
+  margin: 16px 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .comprobante-cabecera {
+    flex-direction: column;
+  }
+}
+
+.campo input[type="search"] {
+  padding: 10px 12px;
+  border: 1px solid #E0D6CE;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.campo input[type="search"]:focus {
+  outline: none;
+  border-color: #B3283D;
+}
+
+.filtros-pagos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.filtros-pagos .campo {
+  margin-bottom: 0;
+}
+
+.filtros-pagos .campo:first-child {
+  flex: 2 1 260px;
+}
+
+.filtros-pagos .campo:last-child {
+  flex: 1 1 180px;
+  max-width: 280px;
+}
+
+.filtros-pagos input,
+.filtros-pagos select {
+  box-sizing: border-box;
+  height: 44px;
+}
+
+@media (max-width: 600px) {
+  .filtros-pagos .campo:last-child {
+    max-width: none;
+  }
+}
