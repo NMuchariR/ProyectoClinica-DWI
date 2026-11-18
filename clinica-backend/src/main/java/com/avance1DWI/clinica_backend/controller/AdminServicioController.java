@@ -1,7 +1,7 @@
 package com.avance1DWI.clinica_backend.controller;
 
 import com.avance1DWI.clinica_backend.dto.ServicioRequest;
-import com.avance1DWI.clinica_backend.exception.RecursoNoEncontradoException;
+import com.avance1DWI.clinica_backend.dto.ServicioResponse;
 import com.avance1DWI.clinica_backend.service.ServicioService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -18,34 +18,19 @@ public class AdminServicioController {
     }
 
     @PostMapping
-    public ResponseEntity<?> crear(@Valid @RequestBody ServicioRequest request) {
-        try {
-            return ResponseEntity.status(201).body(servicioService.crear(request));
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<ServicioResponse> crear(@Valid @RequestBody ServicioRequest request) {
+        return ResponseEntity.status(201).body(servicioService.crear(request));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> actualizar(@PathVariable Long id, @Valid @RequestBody ServicioRequest request) {
-        try {
-            return ResponseEntity.ok(servicioService.actualizar(id, request));
-        } catch (RecursoNoEncontradoException e) {
-            return ResponseEntity.status(404).body(e.getMessage());
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<ServicioResponse> actualizar(@PathVariable Long id,
+                                                       @Valid @RequestBody ServicioRequest request) {
+        return ResponseEntity.ok(servicioService.actualizar(id, request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> eliminar(@PathVariable Long id) {
-        try {
-            servicioService.eliminar(id);
-            return ResponseEntity.ok("Servicio eliminado correctamente");
-        } catch (RecursoNoEncontradoException e) {
-            return ResponseEntity.status(404).body(e.getMessage());
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<String> eliminar(@PathVariable Long id) {
+        servicioService.eliminar(id);
+        return ResponseEntity.ok("Servicio eliminado correctamente");
     }
 }

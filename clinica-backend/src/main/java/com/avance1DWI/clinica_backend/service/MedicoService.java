@@ -6,6 +6,7 @@ import com.avance1DWI.clinica_backend.entity.Reserva;
 import com.avance1DWI.clinica_backend.entity.Servicio;
 import com.avance1DWI.clinica_backend.enums.EstadoReserva;
 import com.avance1DWI.clinica_backend.exception.RecursoNoEncontradoException;
+import com.avance1DWI.clinica_backend.exception.ReglaNegocioException;
 import com.avance1DWI.clinica_backend.repository.MedicoRepository;
 import com.avance1DWI.clinica_backend.repository.ReservaRepository;
 import com.avance1DWI.clinica_backend.repository.ServicioRepository;
@@ -82,7 +83,7 @@ public class MedicoService {
         LocalDateTime finDia = fecha.plusDays(1).atStartOfDay();
         List<List<Reserva>> reservasPorMedico = medicos.stream()
                 .map(medico -> reservaRepository.buscarReservasDelMedico(
-                                medico.getId(), EstadoReserva.PENDIENTE, inicioDia, finDia).stream()
+                                medico.getId(), EstadoReserva.CANCELADA, inicioDia, finDia).stream()
                         .filter(reserva -> !reserva.getId().equals(reservaExcluirId))
                         .toList())
                 .toList();
@@ -114,7 +115,7 @@ public class MedicoService {
     public boolean estaDisponible(Medico medico, LocalDateTime fechaHora,
                                   int duracionMinutos, Long reservaExcluirId) {
         List<Reserva> reservas = reservaRepository.buscarReservasDelMedico(
-                medico.getId(), EstadoReserva.PENDIENTE,
+                medico.getId(), EstadoReserva.CANCELADA,
                 fechaHora.toLocalDate().atStartOfDay(),
                 fechaHora.toLocalDate().plusDays(1).atStartOfDay());
 
@@ -129,7 +130,7 @@ public class MedicoService {
                 .orElseThrow(() -> new RecursoNoEncontradoException("Servicio no disponible"));
 
         if (servicio.getEspecialidad() == null || servicio.getEspecialidad().isBlank()) {
-            throw new RuntimeException("El servicio no tiene una especialidad configurada");
+            throw new ReglaNegocioException("El servicio no tiene una especialidad configurada");
         }
 
         return servicio;

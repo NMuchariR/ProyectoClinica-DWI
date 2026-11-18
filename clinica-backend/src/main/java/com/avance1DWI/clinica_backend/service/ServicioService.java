@@ -4,6 +4,7 @@ import com.avance1DWI.clinica_backend.dto.ServicioRequest;
 import com.avance1DWI.clinica_backend.dto.ServicioResponse;
 import com.avance1DWI.clinica_backend.entity.Servicio;
 import com.avance1DWI.clinica_backend.exception.RecursoNoEncontradoException;
+import com.avance1DWI.clinica_backend.exception.ReglaNegocioException;
 import com.avance1DWI.clinica_backend.repository.ServicioRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -37,7 +38,7 @@ public class ServicioService {
 
     public ServicioResponse crear(ServicioRequest request) {
         if (servicioRepository.existsByNombre(request.getNombre())) {
-            throw new RuntimeException("Ya existe un servicio con ese nombre");
+            throw new ReglaNegocioException("Ya existe un servicio con ese nombre");
         }
 
         boolean activo = request.getActivo() == null || request.getActivo();
@@ -58,7 +59,7 @@ public class ServicioService {
         Servicio servicio = buscarEntidad(id);
 
         if (servicioRepository.existsByNombreAndIdNot(request.getNombre(), id)) {
-            throw new RuntimeException("Ya existe otro servicio con ese nombre");
+            throw new ReglaNegocioException("Ya existe otro servicio con ese nombre");
         }
 
         servicio.setNombre(request.getNombre());
@@ -79,7 +80,7 @@ public class ServicioService {
         try {
             servicioRepository.delete(servicio);
         } catch (DataIntegrityViolationException e) {
-            throw new RuntimeException(
+            throw new ReglaNegocioException(
                     "No se puede eliminar el servicio porque tiene reservas. Desactívalo editándolo");
         }
     }

@@ -49,16 +49,16 @@ public class Medico {
         return especialidad;
     }
 
+    public void setEspecialidad(String especialidad) {
+        this.especialidad = especialidad;
+    }
+
     public String getSede() {
         return sede;
     }
 
     public void setSede(String sede) {
         this.sede = sede;
-    }
-
-    public void setEspecialidad(String especialidad) {
-        this.especialidad = especialidad;
     }
 
     public Boolean getActivo() {

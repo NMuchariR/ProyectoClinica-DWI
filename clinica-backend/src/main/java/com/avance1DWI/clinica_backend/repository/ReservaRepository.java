@@ -16,23 +16,28 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
     List<Reserva> findAllByOrderByFechaHoraDesc();
 
+    long countByEstadoNotAndFechaHoraGreaterThanEqualAndFechaHoraLessThan(
+            EstadoReserva estado, LocalDateTime desde, LocalDateTime hasta);
+
+    long countByEstadoAndFechaHoraBefore(EstadoReserva estado, LocalDateTime limite);
+
     boolean existsByServicioIdAndFechaHoraAndEstado(Long servicioId, LocalDateTime fechaHora, EstadoReserva estado);
 
-    @Query("SELECT r FROM Reserva r WHERE r.medico.id = :medicoId AND r.estado = :estado " +
+    @Query("SELECT r FROM Reserva r WHERE r.medico.id = :medicoId AND r.estado <> :estadoExcluido " +
             "AND r.fechaHora >= :desde AND r.fechaHora < :hasta")
     List<Reserva> buscarReservasDelMedico(
             @Param("medicoId") Long medicoId,
-            @Param("estado") EstadoReserva estado,
+            @Param("estadoExcluido") EstadoReserva estadoExcluido,
             @Param("desde") LocalDateTime desde,
             @Param("hasta") LocalDateTime hasta
     );
 
-    @Query("SELECT r FROM Reserva r WHERE r.usuario.id = :usuarioId AND r.estado = :estado " +
+    @Query("SELECT r FROM Reserva r WHERE r.usuario.id = :usuarioId AND r.estado <> :estadoExcluido " +
             "AND r.fechaHora >= :desde AND r.fechaHora < :hasta " +
             "AND (:reservaExcluirId IS NULL OR r.id <> :reservaExcluirId)")
     List<Reserva> buscarReservasDelPaciente(
             @Param("usuarioId") Long usuarioId,
-            @Param("estado") EstadoReserva estado,
+            @Param("estadoExcluido") EstadoReserva estadoExcluido,
             @Param("desde") LocalDateTime desde,
             @Param("hasta") LocalDateTime hasta,
             @Param("reservaExcluirId") Long reservaExcluirId

@@ -1,12 +1,14 @@
 package com.avance1DWI.clinica_backend.controller;
 
 import com.avance1DWI.clinica_backend.dto.ReservaRequest;
-import com.avance1DWI.clinica_backend.exception.RecursoNoEncontradoException;
+import com.avance1DWI.clinica_backend.dto.ReservaResponse;
 import com.avance1DWI.clinica_backend.service.ReservaService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/reservas")
@@ -19,33 +21,18 @@ public class ReservaController {
     }
 
     @PostMapping
-    public ResponseEntity<?> crear(Authentication authentication, @Valid @RequestBody ReservaRequest request) {
-        try {
-            return ResponseEntity.status(201).body(reservaService.crear(authentication.getName(), request));
-        } catch (RecursoNoEncontradoException e) {
-            return ResponseEntity.status(404).body(e.getMessage());
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<ReservaResponse> crear(Authentication authentication,
+                                                 @Valid @RequestBody ReservaRequest request) {
+        return ResponseEntity.status(201).body(reservaService.crear(authentication.getName(), request));
     }
 
     @GetMapping("/mis-reservas")
-    public ResponseEntity<?> listarMisReservas(Authentication authentication) {
-        try {
-            return ResponseEntity.ok(reservaService.listarMisReservas(authentication.getName()));
-        } catch (RecursoNoEncontradoException e) {
-            return ResponseEntity.status(404).body(e.getMessage());
-        }
+    public ResponseEntity<List<ReservaResponse>> listarMisReservas(Authentication authentication) {
+        return ResponseEntity.ok(reservaService.listarMisReservas(authentication.getName()));
     }
 
     @PutMapping("/{id}/cancelar")
-    public ResponseEntity<?> cancelar(Authentication authentication, @PathVariable Long id) {
-        try {
-            return ResponseEntity.ok(reservaService.cancelar(id, authentication.getName(), false));
-        } catch (RecursoNoEncontradoException e) {
-            return ResponseEntity.status(404).body(e.getMessage());
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<ReservaResponse> cancelar(Authentication authentication, @PathVariable Long id) {
+        return ResponseEntity.ok(reservaService.cancelar(id, authentication.getName(), false));
     }
 }

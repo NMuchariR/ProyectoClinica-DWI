@@ -3,7 +3,9 @@ package com.avance1DWI.clinica_backend.service;
 import com.avance1DWI.clinica_backend.dto.*;
 import com.avance1DWI.clinica_backend.entity.Usuario;
 import com.avance1DWI.clinica_backend.enums.Rol;
+import com.avance1DWI.clinica_backend.exception.CredencialesInvalidasException;
 import com.avance1DWI.clinica_backend.exception.RecursoNoEncontradoException;
+import com.avance1DWI.clinica_backend.exception.ReglaNegocioException;
 import com.avance1DWI.clinica_backend.repository.UsuarioRepository;
 import com.avance1DWI.clinica_backend.security.JwtUtil;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -29,7 +31,7 @@ public class UsuarioService {
 
     public AuthResponse registrar(RegisterRequest request) {
         if (usuarioRepository.existsByCorreo(request.getCorreo())) {
-            throw new RuntimeException("El correo ya está registrado");
+            throw new ReglaNegocioException("El correo ya está registrado");
         }
 
         Usuario nuevo = new Usuario(
@@ -48,10 +50,10 @@ public class UsuarioService {
 
     public AuthResponse login(LoginRequest request) {
         Usuario usuario = usuarioRepository.findByCorreo(request.getCorreo())
-                .orElseThrow(() -> new RuntimeException("Correo o contraseña incorrectos"));
+                .orElseThrow(() -> new CredencialesInvalidasException("Correo o contraseña incorrectos"));
 
         if (!passwordEncoder.matches(request.getPassword(), usuario.getPassword())) {
-            throw new RuntimeException("Correo o contraseña incorrectos");
+            throw new CredencialesInvalidasException("Correo o contraseña incorrectos");
         }
 
         String token = jwtUtil.generarToken(usuario.getCorreo(), usuario.getRol().name());
@@ -69,7 +71,7 @@ public class UsuarioService {
 
         boolean esElMismo = usuario.getCorreo().equals(correoActual);
         if (esElMismo && request.getRol() != usuario.getRol()) {
-            throw new RuntimeException("No puedes cambiar tu propio rol");
+            throw new ReglaNegocioException("No puedes cambiar tu propio rol");
         }
 
         usuario.setNombre(request.getNombre().trim());
@@ -83,13 +85,13 @@ public class UsuarioService {
         Usuario usuario = buscarEntidad(id);
 
         if (usuario.getCorreo().equals(correoActual)) {
-            throw new RuntimeException("No puedes eliminar tu propia cuenta");
+            throw new ReglaNegocioException("No puedes eliminar tu propia cuenta");
         }
 
         try {
             usuarioRepository.delete(usuario);
         } catch (DataIntegrityViolationException e) {
-            throw new RuntimeException("No se puede eliminar el usuario porque tiene reservas registradas");
+            throw new ReglaNegocioException("No se puede eliminar el usuario porque tiene reservas registradas");
         }
     }
 

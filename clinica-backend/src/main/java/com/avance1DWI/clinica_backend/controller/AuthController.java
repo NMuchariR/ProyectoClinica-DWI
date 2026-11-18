@@ -1,5 +1,6 @@
 package com.avance1DWI.clinica_backend.controller;
 
+import com.avance1DWI.clinica_backend.dto.AuthResponse;
 import com.avance1DWI.clinica_backend.dto.LoginRequest;
 import com.avance1DWI.clinica_backend.dto.RegisterRequest;
 import com.avance1DWI.clinica_backend.service.UsuarioService;
@@ -21,20 +22,12 @@ public class AuthController {
     }
 
     @PostMapping("/registro")
-    public ResponseEntity<?> registrar(@Valid @RequestBody RegisterRequest request) {
-        try {
-            return ResponseEntity.status(201).body(usuarioService.registrar(request));
-        } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
-        }
+    public ResponseEntity<AuthResponse> registrar(@Valid @RequestBody RegisterRequest request) {
+        return ResponseEntity.status(201).body(usuarioService.registrar(request));
     }
 
     @PostMapping("/login")
-    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request) {
-        try {
-            return ResponseEntity.ok(usuarioService.login(request));
-        } catch (RuntimeException e) {
-            return ResponseEntity.status(401).body(e.getMessage());
-        }
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+        return ResponseEntity.ok(usuarioService.login(request));
     }
 }

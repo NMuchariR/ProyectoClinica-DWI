@@ -10,6 +10,7 @@ import com.avance1DWI.clinica_backend.repository.MedicoRepository;
 import com.avance1DWI.clinica_backend.repository.ReservaRepository;
 import com.avance1DWI.clinica_backend.repository.ServicioRepository;
 import com.avance1DWI.clinica_backend.repository.UsuarioRepository;
+import com.avance1DWI.clinica_backend.service.PagoService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -26,17 +27,20 @@ public class DataInitializer implements CommandLineRunner {
     private final MedicoRepository medicoRepository;
     private final ReservaRepository reservaRepository;
     private final PasswordEncoder passwordEncoder;
+    private final PagoService pagoService;
 
     public DataInitializer(UsuarioRepository usuarioRepository,
                            ServicioRepository servicioRepository,
                            MedicoRepository medicoRepository,
                            ReservaRepository reservaRepository,
-                           PasswordEncoder passwordEncoder) {
+                           PasswordEncoder passwordEncoder,
+                           PagoService pagoService) {
         this.usuarioRepository = usuarioRepository;
         this.servicioRepository = servicioRepository;
         this.medicoRepository = medicoRepository;
         this.reservaRepository = reservaRepository;
         this.passwordEncoder = passwordEncoder;
+        this.pagoService = pagoService;
     }
 
     @Override
@@ -45,6 +49,7 @@ public class DataInitializer implements CommandLineRunner {
         crearServicios();
         crearMedicos();
         crearReservas();
+        pagoService.generarPagosFaltantes();
     }
 
     private void crearUsuarios() {
@@ -185,18 +190,24 @@ public class DataInitializer implements CommandLineRunner {
         }
 
         List<ReservaInicial> reservas = List.of(
-                new ReservaInicial("mlopez@gmail.com", "Consulta General", "Dr. Luis Mendoza", "Pediatría",
-                        LocalDateTime.of(2026, 10, 21, 8, 30), "dolor de cabeza", null, EstadoReserva.PENDIENTE),
-                new ReservaInicial("mlopez@gmail.com", "Consulta General", "Dra. Carla Rojas", "Odontología",
-                        LocalDateTime.of(2026, 10, 14, 16, 30), "dolor de muela", null, EstadoReserva.CANCELADA),
                 new ReservaInicial("mlopez@gmail.com", "Consulta General", "Dra. Ana Torres", "Medicina general",
-                        LocalDateTime.of(2026, 10, 22, 17, 0), "resfriado", "Sede Centro", EstadoReserva.PENDIENTE),
+                        enDias(-2, 9, 0), "Dolor de cabeza y malestar general", "Sede Centro", EstadoReserva.PENDIENTE),
                 new ReservaInicial("diego@gmail.com", "Consulta de Dermatología", "Dra. Valeria Campos", "Dermatología",
-                        LocalDateTime.of(2026, 10, 22, 15, 0), "picason en la piel", "Sede Centro", EstadoReserva.PENDIENTE),
+                        enDias(-1, 15, 0), "Picazón en la piel", "Sede Centro", EstadoReserva.PENDIENTE),
+                new ReservaInicial("laura@gmail.com", "Consulta de Oftalmología", "Dra. Elena Ruiz", "Oftalmología",
+                        enDias(-5, 14, 0), "Visión borrosa al leer", "Sede Centro", EstadoReserva.PENDIENTE),
+                new ReservaInicial("mlopez@gmail.com", "Odontología", "Dra. Carla Rojas", "Odontología",
+                        enDias(-10, 16, 30), "Dolor de muela", "Sede Centro", EstadoReserva.CANCELADA),
+                new ReservaInicial("maria@gmail.com", "Pediatría", "Dr. Luis Mendoza", "Pediatría",
+                        enDias(0, 8, 30), "Control de niño sano", "Sede Norte", EstadoReserva.PENDIENTE),
+                new ReservaInicial("carlos@gmail.com", "Consulta de Cardiología", "Dr. Bruno Espinoza", "Cardiología",
+                        enDias(1, 10, 0), "Control de presión arterial", "Sede Centro", EstadoReserva.PENDIENTE),
                 new ReservaInicial("diego@gmail.com", "Consulta de Urología", "Dra. Mónica Vargas", "Urología",
-                        LocalDateTime.of(2026, 10, 23, 15, 0), "ll", "Sede Este", EstadoReserva.PENDIENTE),
+                        enDias(2, 15, 0), "Control de rutina", "Sede Este", EstadoReserva.PENDIENTE),
+                new ReservaInicial("ana@gmail.com", "Consulta de Ginecología", "Dra. Camila Mendoza", "Ginecología",
+                        enDias(3, 11, 30), "Control anual", "Sede Centro", EstadoReserva.PENDIENTE),
                 new ReservaInicial("mlopez@gmail.com", "Odontología", "Dra. Lorena Quiroz", "Odontología",
-                        LocalDateTime.of(2026, 11, 5, 16, 0), "dolor de muela", "Sede Este", EstadoReserva.PENDIENTE)
+                        enDias(5, 16, 0), "Limpieza dental", "Sede Este", EstadoReserva.PENDIENTE)
         );
 
         reservas.forEach(r -> {
@@ -215,6 +226,11 @@ public class DataInitializer implements CommandLineRunner {
                         r.motivo(), r.sede(), r.estado()));
             }
         });
+    }
+
+    private LocalDateTime enDias(int dias, int hora, int minuto) {
+        return LocalDateTime.now().plusDays(dias).withHour(hora).withMinute(minuto)
+                .withSecond(0).withNano(0);
     }
 
     private record UsuarioInicial(String nombre, String apellido, String correo, String password, Rol rol) {
