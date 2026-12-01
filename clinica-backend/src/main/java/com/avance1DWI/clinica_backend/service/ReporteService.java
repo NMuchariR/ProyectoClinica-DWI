@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class ReporteService {
@@ -42,7 +43,8 @@ public class ReporteService {
                 reservaRepository.countByEstadoAndFechaHoraBefore(EstadoReserva.PENDIENTE, ahora),
                 atencionRepository.count(),
                 valor(pagoRepository.sumarMontoPorEstado(EstadoPago.PAGADO)),
-                valor(pagoRepository.sumarPorCobrar(EstadoPago.PAGADO, EstadoReserva.CANCELADA))
+                valor(pagoRepository.sumarPorCobrar(EstadoPago.PAGADO,
+                        List.of(EstadoReserva.CANCELADA, EstadoReserva.NO_ASISTIO)))
         );
     }
 

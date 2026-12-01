@@ -17,6 +17,9 @@ public record PagoResponse(
         BigDecimal monto,
         String metodo,
         String estado,
-        LocalDateTime fechaPago
+        LocalDateTime fechaPago,
+        String motivoAnulacion,
+        LocalDateTime fechaAnulacion,
+        String anuladoPor
 ) {
 }

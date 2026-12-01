@@ -60,16 +60,30 @@ public class PagoService {
     }
 
     @Transactional
-    public void anularPorCancelacion(Reserva reserva) {
+    public void anularPorCancelacion(Reserva reserva, String quien) {
         pagoRepository.findByReservaId(reserva.getId()).ifPresent(pago -> {
-            pago.setEstado(EstadoPago.ANULADO);
+            if (pago.getEstado() == EstadoPago.PAGADO) {
+                pago.cerrar(EstadoPago.REEMBOLSADO, "Cita cancelada", quien);
+            } else if (pago.getEstado() == EstadoPago.PENDIENTE) {
+                pago.cerrar(EstadoPago.ANULADO, "Cita cancelada", quien);
+            }
             pagoRepository.save(pago);
         });
     }
 
     @Transactional
+    public void anularPorNoAsistencia(Reserva reserva, String quien) {
+        pagoRepository.findByReservaId(reserva.getId()).ifPresent(pago -> {
+            if (pago.getEstado() == EstadoPago.PENDIENTE) {
+                pago.cerrar(EstadoPago.ANULADO, "El paciente no asistió", quien);
+                pagoRepository.save(pago);
+            }
+        });
+    }
+
+    @Transactional
     public PagoResponse registrarPago(Long pagoId, MetodoPago metodo, String correoPaciente) {
-        Pago pago = buscar(pagoId);
+        Pago pago = buscarConBloqueo(pagoId);
         boolean esPaciente = correoPaciente != null;
 
         if (esPaciente && !pago.getReserva().getUsuario().getCorreo().equals(correoPaciente)) {
@@ -81,8 +95,14 @@ public class PagoService {
         if (pago.getReserva().getEstado() == EstadoReserva.CANCELADA) {
             throw new ReglaNegocioException("No se puede pagar una cita cancelada");
         }
+        if (pago.getReserva().getEstado() == EstadoReserva.NO_ASISTIO) {
+            throw new ReglaNegocioException("No se puede pagar una cita marcada como No asistió");
+        }
         if (pago.getEstado() == EstadoPago.PAGADO) {
             throw new ReglaNegocioException("Este pago ya fue registrado");
+        }
+        if (pago.getEstado() == EstadoPago.REEMBOLSADO) {
+            throw new ReglaNegocioException("Este pago ya fue reembolsado");
         }
 
         pago.setMetodo(metodo);
@@ -106,19 +126,19 @@ public class PagoService {
     }
 
     @Transactional
-    public PagoResponse anular(Long pagoId) {
-        Pago pago = buscar(pagoId);
+    public PagoResponse anular(Long pagoId, String motivo, String correoAdmin) {
+        Pago pago = buscarConBloqueo(pagoId);
 
         if (pago.getEstado() != EstadoPago.PAGADO) {
             throw new ReglaNegocioException("Solo se pueden anular pagos que ya fueron registrados");
         }
 
-        pago.setEstado(EstadoPago.ANULADO);
+        pago.cerrar(EstadoPago.ANULADO, motivo, correoAdmin);
 
         Reserva reserva = pago.getReserva();
         notificacionService.notificarUsuario(reserva.getUsuario(), "Pago anulado",
                 "Se anuló tu pago COMP-" + String.format("%06d", pago.getId()) + " de "
-                        + reserva.getServicio().getNombre() + ".");
+                        + reserva.getServicio().getNombre() + ". Motivo: " + motivo);
 
         return convertir(pagoRepository.save(pago));
     }
@@ -158,6 +178,11 @@ public class PagoService {
                 .orElseThrow(() -> new RecursoNoEncontradoException("Pago no encontrado"));
     }
 
+    private Pago buscarConBloqueo(Long id) {
+        return pagoRepository.buscarPorIdConBloqueo(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Pago no encontrado"));
+    }
+
     private String etiqueta(MetodoPago metodo) {
         String nombre = metodo.name();
         return nombre.charAt(0) + nombre.substring(1).toLowerCase();
@@ -179,7 +204,10 @@ public class PagoService {
                 p.getMonto(),
                 p.getMetodo() == null ? null : p.getMetodo().name(),
                 p.getEstado().name(),
-                p.getFechaPago()
+                p.getFechaPago(),
+                p.getMotivoAnulacion(),
+                p.getFechaAnulacion(),
+                p.getAnuladoPor()
         );
     }
 }

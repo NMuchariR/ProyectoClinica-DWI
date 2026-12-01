@@ -36,6 +36,15 @@ public class Pago {
     @Column(name = "fecha_creacion", nullable = false)
     private LocalDateTime fechaCreacion;
 
+    @Column(name = "motivo_anulacion", length = 255)
+    private String motivoAnulacion;
+
+    @Column(name = "fecha_anulacion")
+    private LocalDateTime fechaAnulacion;
+
+    @Column(name = "anulado_por", length = 150)
+    private String anuladoPor;
+
     public Pago() {
     }
 
@@ -88,5 +97,25 @@ public class Pago {
 
     public LocalDateTime getFechaCreacion() {
         return fechaCreacion;
+    }
+
+
+    public String getMotivoAnulacion() {
+        return motivoAnulacion;
+    }
+
+    public LocalDateTime getFechaAnulacion() {
+        return fechaAnulacion;
+    }
+
+    public String getAnuladoPor() {
+        return anuladoPor;
+    }
+
+    public void cerrar(EstadoPago nuevoEstado, String motivo, String quien) {
+        this.estado = nuevoEstado;
+        this.motivoAnulacion = motivo;
+        this.anuladoPor = quien;
+        this.fechaAnulacion = LocalDateTime.now();
     }
 }

@@ -102,6 +102,9 @@ public class ReservaService {
         if (reserva.getEstado() == EstadoReserva.ATENDIDA) {
             throw new ReglaNegocioException("No se puede modificar una reserva que ya fue atendida");
         }
+        if (reserva.getEstado() == EstadoReserva.NO_ASISTIO) {
+            throw new ReglaNegocioException("No se puede modificar una cita marcada como No asistió");
+        }
 
         Servicio servicio = obtenerServicioActivo(request.getServicioId());
         Medico medico = obtenerMedicoActivo(request.getMedicoId());
@@ -220,13 +223,18 @@ public class ReservaService {
             throw new ReglaNegocioException("No se puede cancelar una cita que ya fue atendida");
         }
 
+        if (reserva.getEstado() == EstadoReserva.NO_ASISTIO) {
+            throw new ReglaNegocioException("No se puede cancelar una cita marcada como No asistió");
+        }
+
         if (!esAdmin && reserva.getFechaHora().isBefore(LocalDateTime.now())) {
             throw new ReglaNegocioException("No puedes cancelar una cita que ya pasó");
         }
 
         reserva.setEstado(EstadoReserva.CANCELADA);
         Reserva guardada = reservaRepository.save(reserva);
-        pagoService.anularPorCancelacion(guardada);
+        String quien = esAdmin ? "Administrador" : correo;
+        pagoService.anularPorCancelacion(guardada, quien);
         String detalle = guardada.getServicio().getNombre() + " del "
                 + notificacionService.fecha(guardada.getFechaHora());
         if (esAdmin) {
@@ -237,6 +245,31 @@ public class ReservaService {
                     guardada.getUsuario().getNombre() + " " + guardada.getUsuario().getApellido()
                             + " canceló su cita de " + detalle + ".");
         }
+        return convertirAResponse(guardada);
+    }
+
+    @Transactional
+    public ReservaResponse marcarNoAsistio(Long id) {
+        Reserva reserva = reservaRepository.findById(id)
+                .orElseThrow(() -> new RecursoNoEncontradoException("Reserva no encontrada"));
+
+        if (reserva.getEstado() != EstadoReserva.PENDIENTE) {
+            throw new ReglaNegocioException("Solo se puede marcar como No asistió una cita pendiente");
+        }
+        if (reserva.getFechaHora().isAfter(LocalDateTime.now())) {
+            throw new ReglaNegocioException("La cita todavía no ha llegado");
+        }
+
+        reserva.setEstado(EstadoReserva.NO_ASISTIO);
+        Reserva guardada = reservaRepository.save(reserva);
+
+        pagoService.anularPorNoAsistencia(guardada, "Administrador");
+
+        notificacionService.notificarUsuario(guardada.getUsuario(), "Cita no asistida",
+                "Registramos que no asististe a tu cita de " + guardada.getServicio().getNombre()
+                        + " del " + notificacionService.fecha(guardada.getFechaHora())
+                        + ". Puedes reservar una nueva cuando lo necesites.");
+
         return convertirAResponse(guardada);
     }
 

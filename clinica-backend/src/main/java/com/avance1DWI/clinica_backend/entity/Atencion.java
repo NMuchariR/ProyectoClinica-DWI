@@ -31,6 +31,12 @@ public class Atencion {
     @Column(name = "fecha_registro", nullable = false)
     private LocalDateTime fechaRegistro;
 
+    @Column(name = "fecha_actualizacion")
+    private LocalDateTime fechaActualizacion;
+
+    @Column(name = "actualizado_por", length = 150)
+    private String actualizadoPor;
+
     public Atencion() {
     }
 
@@ -86,5 +92,10 @@ public class Atencion {
 
     public LocalDateTime getFechaRegistro() {
         return fechaRegistro;
+    }
+
+    public void marcarActualizada(String quien) {
+        this.fechaActualizacion = LocalDateTime.now();
+        this.actualizadoPor = quien;
     }
 }

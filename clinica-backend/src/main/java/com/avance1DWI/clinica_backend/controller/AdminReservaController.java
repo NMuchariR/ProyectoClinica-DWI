@@ -42,4 +42,9 @@ public class AdminReservaController {
     public ResponseEntity<ReservaResponse> cancelar(@PathVariable Long id) {
         return ResponseEntity.ok(reservaService.cancelar(id, null, true));
     }
+
+    @PutMapping("/{id}/no-asistio")
+    public ResponseEntity<ReservaResponse> marcarNoAsistio(@PathVariable Long id) {
+        return ResponseEntity.ok(reservaService.marcarNoAsistio(id));
+    }
 }
