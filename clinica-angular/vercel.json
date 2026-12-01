@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "proyectoclinica-dwi-production.up.railway.app" },
+    { "source": "/api/:path*", "destination": "https://proyectoclinica-dwi-production.up.railway.app/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
