@@ -1,6 +1,6 @@
 import { EstadoReserva } from './reserva.model';
 
-export type EstadoPago = 'PENDIENTE' | 'PAGADO' | 'ANULADO';
+export type EstadoPago = 'PENDIENTE' | 'PAGADO' | 'ANULADO' | 'REEMBOLSADO';
 export type MetodoPago = 'TARJETA' | 'YAPE' | 'EFECTIVO';
 
 export interface Pago {
@@ -18,6 +18,9 @@ export interface Pago {
   metodo: MetodoPago | null;
   estado: EstadoPago;
   fechaPago: string | null;
+  motivoAnulacion: string | null;
+  fechaAnulacion: string | null;
+  anuladoPor: string | null;
 }
 
 const ETIQUETAS_METODO: Record<MetodoPago, string> = {
@@ -31,5 +34,10 @@ export function etiquetaMetodo(metodo: MetodoPago | null): string {
 }
 
 export function puedePagar(pago: Pago): boolean {
-  return pago.estado !== 'PAGADO' && pago.estadoCita !== 'CANCELADA';
+  return (
+    pago.estado !== 'PAGADO' &&
+    pago.estado !== 'REEMBOLSADO' &&
+    pago.estadoCita !== 'CANCELADA' &&
+    pago.estadoCita !== 'NO_ASISTIO'
+  );
 }

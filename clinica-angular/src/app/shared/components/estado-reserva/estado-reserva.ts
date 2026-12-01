@@ -5,6 +5,7 @@ const ETIQUETAS: Record<EstadoReserva, string> = {
   PENDIENTE: 'Pendiente',
   ATENDIDA: 'Atendida',
   CANCELADA: 'Cancelada',
+  NO_ASISTIO: 'No asistió',
 };
 
 @Component({

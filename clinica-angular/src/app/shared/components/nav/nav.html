@@ -10,12 +10,12 @@
 </button>
 
 @if (menuAbierto()) {
-<button
-  (click)="cerrarMenu()"
-  aria-label="Cerrar menú de navegación"
-  class="menu-overlay"
-  type="button"
-></button>
+  <button
+    (click)="cerrarMenu()"
+    aria-label="Cerrar menú de navegación"
+    class="menu-overlay"
+    type="button"
+  ></button>
 }
 
 <aside
@@ -28,20 +28,20 @@
 
   <nav class="menu-nav">
     @for (enlace of enlaces(); track enlace.ruta) {
-    <a
-      (click)="cerrarMenu()"
-      [routerLinkActiveOptions]="{ exact: enlace.exacto }"
-      [routerLink]="enlace.ruta"
-      class="menu-enlace"
-      routerLinkActive="activo"
-    >
-      {{ enlace.texto }}
-      @if (enlace.notificaciones && noLeidas() > 0) {
-      <span [attr.aria-label]="noLeidas() + ' sin leer'" class="insignia">{{
-        noLeidas() > 99 ? '99+' : noLeidas()
-      }}</span>
-      }
-    </a>
+      <a
+        (click)="cerrarMenu()"
+        [routerLinkActiveOptions]="{ exact: enlace.exacto }"
+        [routerLink]="enlace.ruta"
+        class="menu-enlace"
+        routerLinkActive="activo"
+      >
+        {{ enlace.texto }}
+        @if (enlace.notificaciones && noLeidas() > 0) {
+          <span [attr.aria-label]="noLeidas() + ' sin leer'" class="insignia">{{
+            noLeidas() > 99 ? '99+' : noLeidas()
+          }}</span>
+        }
+      </a>
     }
   </nav>
 

@@ -17,7 +17,7 @@
 
 .barra-fondo {
   flex: 1;
-  background: #F1E4DC;
+  background: #f1e4dc;
   border-radius: 8px;
   height: 16px;
   overflow: hidden;
@@ -25,7 +25,7 @@
 
 .barra-relleno {
   height: 100%;
-  background: linear-gradient(90deg, #B3283D, #8C1F30);
+  background: linear-gradient(90deg, #b3283d, #8c1f30);
   border-radius: 8px;
 }
 
@@ -33,7 +33,7 @@
   width: 30px;
   text-align: right;
   font-weight: bold;
-  color: #B3283D;
+  color: #b3283d;
 }
 
 .tarjeta-enlace {
@@ -47,14 +47,14 @@
 }
 
 .tarjeta-enlace:focus-visible {
-  outline: 3px solid #B3283D;
+  outline: 3px solid #b3283d;
   outline-offset: 2px;
   border-radius: 12px;
 }
 
 .tarjeta-pie {
   margin-top: 8px;
-  color: #8A8078;
+  color: #8a8078;
   font-size: 13px;
 }
 

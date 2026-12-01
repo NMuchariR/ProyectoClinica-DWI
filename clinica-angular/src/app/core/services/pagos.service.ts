@@ -35,10 +35,10 @@ export class PagosService {
     );
   }
 
-  anular(id: number): Observable<Pago> {
+  anular(id: number, motivo: string): Observable<Pago> {
     return this.api.put<Pago>(
       `/api/admin/pagos/${id}/anular`,
-      {},
+      { motivo },
       { error: 'No se pudo anular el pago', leerError: true },
     );
   }

@@ -14,17 +14,17 @@
         <label>Correo</label>
         <input formControlName="correo" type="email" />
         @if (errores().correo) {
-        <span class="error-campo">{{ errores().correo }}</span>
+          <span class="error-campo">{{ errores().correo }}</span>
         }
 
         <label>Contraseña</label>
         <input formControlName="password" type="password" />
         @if (errores().password) {
-        <span class="error-campo">{{ errores().password }}</span>
+          <span class="error-campo">{{ errores().password }}</span>
         }
 
         @if (error()) {
-        <p class="error">{{ error() }}</p>
+          <p class="error">{{ error() }}</p>
         }
 
         <button class="btn" type="submit">Iniciar sesión</button>

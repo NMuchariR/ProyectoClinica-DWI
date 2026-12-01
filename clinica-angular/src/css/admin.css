@@ -9,8 +9,8 @@
   z-index: 1001;
   width: 260px;
   overflow-y: auto;
-  background: linear-gradient(180deg, #B3283D, #8C1F30);
-  color: #FFFFFF;
+  background: linear-gradient(180deg, #b3283d, #8c1f30);
+  color: #ffffff;
   display: flex;
   flex-direction: column;
   padding: 72px 20px 24px;
@@ -27,8 +27,8 @@
   height: 46px;
   border: 0;
   border-radius: 10px;
-  background: #B3283D;
-  color: #FFFFFF;
+  background: #b3283d;
+  color: #ffffff;
   box-shadow: 0 3px 12px rgba(46, 42, 38, 0.2);
   cursor: pointer;
   font-size: 25px;
@@ -36,7 +36,7 @@
 }
 
 .menu-toggle:hover {
-  background: #8C1F30;
+  background: #8c1f30;
 }
 
 .menu-overlay {
@@ -69,13 +69,13 @@
 }
 
 .dash .side .btn {
-  background: #FFFFFF;
-  color: #B3283D;
+  background: #ffffff;
+  color: #b3283d;
   margin-top: 20px;
 }
 
 .dash .side .btn:hover {
-  background: #F1E4DC;
+  background: #f1e4dc;
 }
 
 .main {
@@ -105,14 +105,14 @@
 
 .card h2 {
   font-size: 16px;
-  color: #8A8078;
+  color: #8a8078;
   margin-bottom: 8px;
 }
 
 .card .big {
   font-size: 36px;
   font-weight: bold;
-  color: #B3283D;
+  color: #b3283d;
 }
 
 table {
@@ -120,17 +120,17 @@ table {
   border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
   text-align: left;
   padding: 12px;
-  border-bottom: 1px solid #F1E4DC;
+  border-bottom: 1px solid #f1e4dc;
 }
 
 th {
-  color: #8A8078;
+  color: #8a8078;
   font-size: 13px;
 }
-
 
 .menu-nav {
   display: flex;
@@ -140,7 +140,7 @@ th {
 }
 
 .menu-enlace {
-  color: #FFFFFF;
+  color: #ffffff;
   text-decoration: none;
   padding: 10px 12px;
   border-radius: 8px;

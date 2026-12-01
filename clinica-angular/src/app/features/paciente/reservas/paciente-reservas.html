@@ -10,281 +10,307 @@
   </div>
 
   @switch (paso()) {
-  @case ('seleccion') {
-  <section class="box reserva-panel">
-    <div class="reserva-titulo">
-      <div>
-        <span class="reserva-etiqueta">RESERVAR CITA</span>
-        <h2 class="titulo-form">Elige tu próxima cita</h2>
-        <p>Selecciona el servicio, el profesional y uno de los horarios disponibles.</p>
-      </div>
-      <span class="reserva-paso">1 de 2 · Selección</span>
-    </div>
-
-    <form (ngSubmit)="continuarARevision()" [formGroup]="formulario" class="form-servicio" novalidate>
-      <div class="campo">
-        <label for="servicio-cita">Servicio</label>
-        <select formControlName="servicioId" id="servicio-cita">
-          <option value="">-- Elige un servicio --</option>
-          @for (servicio of servicios(); track servicio.id) {
-          <option [value]="servicio.id">{{ servicio.nombre }} · S/ {{ servicio.precio.toFixed(2) }} · {{
-            servicio.duracionMinutos }} min
-          </option>
-          }
-        </select>
-        @if (errores().servicioId) {
-        <span class="error-campo">{{ errores().servicioId }}</span>
-        }
-      </div>
-
-      <div class="campo">
-        <label for="sede-cita">Sede de atención</label>
-        <select formControlName="sede" id="sede-cita">
-          <option value="">-- Elige una sede --</option>
-          @for (item of sedes(); track item) {
-          <option [value]="item">{{ item }}</option>
-          }
-        </select>
-        @if (errores().sede) {
-        <span class="error-campo">{{ errores().sede }}</span>
-        }
-      </div>
-
-      <div class="campo campo-ancho">
-        <label for="fecha-cita">Fecha de la cita</label>
-        <input [min]="fechaMinima" formControlName="fecha" id="fecha-cita" type="date" />
-      </div>
-
-      @if (v.servicioId && v.sede && v.fecha) {
-      <div class="campo campo-ancho">
-        <span class="campo-label">Horarios disponibles</span>
-        @if (horarios().buscando) {
-        <p class="reserva-ayuda">Consultando disponibilidad...</p>
-        } @else if (horarios().items.length > 0) {
-        <div aria-label="Horarios disponibles" class="reserva-horarios" role="group">
-          @for (horario of horarios().items; track horario) {
-          @let horaVisible = mostrarHora(horario);
-          <button
-            (click)="elegirHora(horaVisible)"
-            [attr.aria-pressed]="v.hora === horaVisible"
-            [class.seleccionada]="v.hora === horaVisible"
-            class="reserva-hora"
-            type="button"
-          >
-            {{ horaVisible }}
-          </button>
-          }
+    @case ('seleccion') {
+      <section class="box reserva-panel">
+        <div class="reserva-titulo">
+          <div>
+            <span class="reserva-etiqueta">RESERVAR CITA</span>
+            <h2 class="titulo-form">Elige tu próxima cita</h2>
+            <p>Selecciona el servicio, el profesional y uno de los horarios disponibles.</p>
+          </div>
+          <span class="reserva-paso">1 de 2 · Selección</span>
         </div>
-        } @else {
-        <p class="reserva-ayuda">No hay horarios disponibles para esta fecha y selección.</p>
-        }
-        @if (errores().fechaHora) {
-        <span class="error-campo">{{ errores().fechaHora }}</span>
-        }
-      </div>
-      }
 
-      @if (v.hora) {
-      <div class="campo campo-ancho">
-        <label for="medico-cita">Profesional disponible para las {{ v.hora }}</label>
-        <select
-          [attr.disabled]="disponibilidad().buscando || disponibilidad().items.length === 0 ? '' : null"
-          formControlName="medicoId"
-          id="medico-cita"
+        <form
+          (ngSubmit)="continuarARevision()"
+          [formGroup]="formulario"
+          class="form-servicio"
+          novalidate
         >
-          <option value="">{{ disponibilidad().buscando ? 'Consultando profesionales...' : '-- Elige un profesional --'
-            }}
-          </option>
-          @for (medico of disponibilidad().items; track medico.id) {
-          <option [value]="medico.id">{{ medico.nombre }}</option>
+          <div class="campo">
+            <label for="servicio-cita">Servicio</label>
+            <select formControlName="servicioId" id="servicio-cita">
+              <option value="">-- Elige un servicio --</option>
+              @for (servicio of servicios(); track servicio.id) {
+                <option [value]="servicio.id">
+                  {{ servicio.nombre }} · S/ {{ servicio.precio.toFixed(2) }} ·
+                  {{ servicio.duracionMinutos }} min
+                </option>
+              }
+            </select>
+            @if (errores().servicioId) {
+              <span class="error-campo">{{ errores().servicioId }}</span>
+            }
+          </div>
+
+          <div class="campo">
+            <label for="sede-cita">Sede de atención</label>
+            <select formControlName="sede" id="sede-cita">
+              <option value="">-- Elige una sede --</option>
+              @for (item of sedes(); track item) {
+                <option [value]="item">{{ item }}</option>
+              }
+            </select>
+            @if (errores().sede) {
+              <span class="error-campo">{{ errores().sede }}</span>
+            }
+          </div>
+
+          <div class="campo campo-ancho">
+            <label for="fecha-cita">Fecha de la cita</label>
+            <input [min]="fechaMinima" formControlName="fecha" id="fecha-cita" type="date" />
+          </div>
+
+          @if (v.servicioId && v.sede && v.fecha) {
+            <div class="campo campo-ancho">
+              <span class="campo-label">Horarios disponibles</span>
+              @if (horarios().buscando) {
+                <p class="reserva-ayuda">Consultando disponibilidad...</p>
+              } @else if (horarios().items.length > 0) {
+                <div aria-label="Horarios disponibles" class="reserva-horarios" role="group">
+                  @for (horario of horarios().items; track horario) {
+                    @let horaVisible = mostrarHora(horario);
+                    <button
+                      (click)="elegirHora(horaVisible)"
+                      [attr.aria-pressed]="v.hora === horaVisible"
+                      [class.seleccionada]="v.hora === horaVisible"
+                      class="reserva-hora"
+                      type="button"
+                    >
+                      {{ horaVisible }}
+                    </button>
+                  }
+                </div>
+              } @else {
+                <p class="reserva-ayuda">
+                  No hay horarios disponibles para esta fecha y selección.
+                </p>
+              }
+              @if (errores().fechaHora) {
+                <span class="error-campo">{{ errores().fechaHora }}</span>
+              }
+            </div>
           }
-        </select>
-        @if (disponibilidad().buscando) {
-        <span class="reserva-ayuda">Verificando disponibilidad del profesional...</span>
-        }
-        @if (errores().medicoId) {
-        <span class="error-campo">{{ errores().medicoId }}</span>
-        }
-      </div>
-      }
 
-      <div class="campo campo-ancho">
-        <label for="motivo-cita">Motivo de la consulta</label>
-        <textarea
-          formControlName="motivoConsulta"
-          id="motivo-cita"
-          maxlength="500"
-          placeholder="Describe brevemente el motivo de tu cita"
-          rows="3"
-        ></textarea>
-        <span class="reserva-ayuda">Máximo 500 caracteres. No incluyas información sensible.</span>
-        @if (errores().motivoConsulta) {
-        <span class="error-campo">{{ errores().motivoConsulta }}</span>
-        }
-      </div>
+          @if (v.hora) {
+            <div class="campo campo-ancho">
+              <label for="medico-cita">Profesional disponible para las {{ v.hora }}</label>
+              <select
+                [attr.disabled]="
+                  disponibilidad().buscando || disponibilidad().items.length === 0 ? '' : null
+                "
+                formControlName="medicoId"
+                id="medico-cita"
+              >
+                <option value="">
+                  {{
+                    disponibilidad().buscando
+                      ? 'Consultando profesionales...'
+                      : '-- Elige un profesional --'
+                  }}
+                </option>
+                @for (medico of disponibilidad().items; track medico.id) {
+                  <option [value]="medico.id">{{ medico.nombre }}</option>
+                }
+              </select>
+              @if (disponibilidad().buscando) {
+                <span class="reserva-ayuda">Verificando disponibilidad del profesional...</span>
+              }
+              @if (errores().medicoId) {
+                <span class="error-campo">{{ errores().medicoId }}</span>
+              }
+            </div>
+          }
 
-      @if (servicioElegido) {
-      <div class="reserva-nota campo-ancho">
-        Duración estimada: {{ servicioElegido.duracionMinutos }} minutos. El precio registrado es S/ {{
-        servicioElegido.precio.toFixed(2) }}. Podrás pagarlo desde la sección Mis pagos.
-      </div>
-      }
+          <div class="campo campo-ancho">
+            <label for="motivo-cita">Motivo de la consulta</label>
+            <textarea
+              formControlName="motivoConsulta"
+              id="motivo-cita"
+              maxlength="500"
+              placeholder="Describe brevemente el motivo de tu cita"
+              rows="3"
+            ></textarea>
+            <span class="reserva-ayuda"
+              >Máximo 500 caracteres. No incluyas información sensible.</span
+            >
+            @if (errores().motivoConsulta) {
+              <span class="error-campo">{{ errores().motivoConsulta }}</span>
+            }
+          </div>
 
-      <div class="acciones campo-ancho">
-        <button class="btn" type="submit">Revisar cita</button>
-      </div>
-    </form>
-  </section>
-  }
+          @if (servicioElegido) {
+            <div class="reserva-nota campo-ancho">
+              Duración estimada: {{ servicioElegido.duracionMinutos }} minutos. El precio registrado
+              es S/ {{ servicioElegido.precio.toFixed(2) }}. Podrás pagarlo desde la sección Mis
+              pagos.
+            </div>
+          }
 
-  @case ('revision') {
-  <section class="box reserva-panel">
-    <div class="reserva-titulo">
-      <div>
-        <span class="reserva-etiqueta">RESERVAR / REVISIÓN</span>
-        <h2 class="titulo-form">Revisa antes de confirmar</h2>
-        <p>La cita todavía no se ha creado. Verifica los datos antes de continuar.</p>
-      </div>
-      <span class="reserva-paso">2 de 2 · Revisión</span>
-    </div>
-
-    <div class="reserva-revision">
-      <div class="reserva-datos">
-        <h3>Datos de la cita</h3>
-        <dl>
-          <div>
-            <dt>Paciente</dt>
-            <dd>{{ paciente }}</dd>
+          <div class="acciones campo-ancho">
+            <button class="btn" type="submit">Revisar cita</button>
           </div>
-          <div>
-            <dt>Correo de contacto</dt>
-            <dd>{{ correo }}</dd>
-          </div>
-          <div>
-            <dt>Servicio</dt>
-            <dd>{{ servicioElegido?.nombre }}</dd>
-          </div>
-          <div>
-            <dt>Sede</dt>
-            <dd>{{ v.sede }}</dd>
-          </div>
-          <div>
-            <dt>Profesional</dt>
-            <dd>{{ medicoElegido?.nombre }}</dd>
-          </div>
-          <div>
-            <dt>Fecha y hora</dt>
-            <dd>{{ v.fecha + 'T' + v.hora | fechaHora: 'full' }}</dd>
-          </div>
-          <div>
-            <dt>Duración</dt>
-            <dd>{{ servicioElegido?.duracionMinutos }} minutos</dd>
-          </div>
-          <div>
-            <dt>Precio registrado</dt>
-            <dd>S/ {{ servicioElegido?.precio.toFixed(2) }}</dd>
-          </div>
-          <div class="reserva-motivo">
-            <dt>Motivo de consulta</dt>
-            <dd>{{ v.motivoConsulta }}</dd>
-          </div>
-        </dl>
-      </div>
-      <div class="reserva-nota">
-        Confirma solo si los datos son correctos. La cita quedará registrada en tu historial.
-      </div>
-    </div>
-
-    @if (error()) {
-    <p class="error" role="alert">{{ error() }}</p>
+        </form>
+      </section>
     }
-    <div class="acciones reserva-acciones">
-      <button (click)="volverAEditar()" class="btn btn-secundario" type="button">
-        Volver y editar
-      </button>
-      <button (click)="confirmarReserva()" [disabled]="guardando()" class="btn" type="button">
-        {{ guardando() ? 'Guardando cita...' : 'Confirmar cita médica' }}
-      </button>
-    </div>
-  </section>
-  }
 
-  @case ('confirmada') {
-  <section aria-live="polite" class="box reserva-confirmacion">
-    <div aria-hidden="true" class="reserva-confirmacion-icono">✓</div>
-    <span class="reserva-etiqueta">CITA REGISTRADA</span>
-    <h2>Tu solicitud de cita está registrada</h2>
-    <p>La reserva se guardó correctamente y ya aparece en tu historial, pendiente de atención.</p>
-    <div class="reserva-confirmacion-detalle">
-      @if (cita?.id) {
-      <p><strong>Número de reserva:</strong> #{{ cita?.id }}</p>
-      }
-      <p><strong>Servicio:</strong> {{ cita?.servicioNombre || servicioElegido?.nombre }}</p>
-      <p><strong>Profesional:</strong> {{ cita?.medicoNombre || medicoElegido?.nombre }}</p>
-      <p><strong>Sede:</strong> {{ cita?.sede || v.sede }}</p>
-      <p><strong>Fecha y hora:</strong> {{ (cita?.fechaHora || v.fecha + 'T' + v.hora) | fechaHora: 'full' }}</p>
-      <p><strong>Duración:</strong> {{ servicioElegido?.duracionMinutos }} minutos</p>
-      <p><strong>Correo de contacto:</strong> {{ correo }}</p>
-      <p><strong>Estado:</strong> Pendiente</p>
-    </div>
-    <div class="acciones">
-      <button (click)="nuevaReserva()" class="btn" type="button">Reservar otra cita</button>
-      <button (click)="verHistorial()" class="btn btn-secundario" type="button">
-        Ver historial
-      </button>
-    </div>
-  </section>
-  }
+    @case ('revision') {
+      <section class="box reserva-panel">
+        <div class="reserva-titulo">
+          <div>
+            <span class="reserva-etiqueta">RESERVAR / REVISIÓN</span>
+            <h2 class="titulo-form">Revisa antes de confirmar</h2>
+            <p>La cita todavía no se ha creado. Verifica los datos antes de continuar.</p>
+          </div>
+          <span class="reserva-paso">2 de 2 · Revisión</span>
+        </div>
+
+        <div class="reserva-revision">
+          <div class="reserva-datos">
+            <h3>Datos de la cita</h3>
+            <dl>
+              <div>
+                <dt>Paciente</dt>
+                <dd>{{ paciente }}</dd>
+              </div>
+              <div>
+                <dt>Correo de contacto</dt>
+                <dd>{{ correo }}</dd>
+              </div>
+              <div>
+                <dt>Servicio</dt>
+                <dd>{{ servicioElegido?.nombre }}</dd>
+              </div>
+              <div>
+                <dt>Sede</dt>
+                <dd>{{ v.sede }}</dd>
+              </div>
+              <div>
+                <dt>Profesional</dt>
+                <dd>{{ medicoElegido?.nombre }}</dd>
+              </div>
+              <div>
+                <dt>Fecha y hora</dt>
+                <dd>{{ v.fecha + 'T' + v.hora | fechaHora: 'full' }}</dd>
+              </div>
+              <div>
+                <dt>Duración</dt>
+                <dd>{{ servicioElegido?.duracionMinutos }} minutos</dd>
+              </div>
+              <div>
+                <dt>Precio registrado</dt>
+                <dd>S/ {{ servicioElegido?.precio.toFixed(2) }}</dd>
+              </div>
+              <div class="reserva-motivo">
+                <dt>Motivo de consulta</dt>
+                <dd>{{ v.motivoConsulta }}</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="reserva-nota">
+            Confirma solo si los datos son correctos. La cita quedará registrada en tu historial.
+          </div>
+        </div>
+
+        @if (error()) {
+          <p class="error" role="alert">{{ error() }}</p>
+        }
+        <div class="acciones reserva-acciones">
+          <button (click)="volverAEditar()" class="btn btn-secundario" type="button">
+            Volver y editar
+          </button>
+          <button (click)="confirmarReserva()" [disabled]="guardando()" class="btn" type="button">
+            {{ guardando() ? 'Guardando cita...' : 'Confirmar cita médica' }}
+          </button>
+        </div>
+      </section>
+    }
+
+    @case ('confirmada') {
+      <section aria-live="polite" class="box reserva-confirmacion">
+        <div aria-hidden="true" class="reserva-confirmacion-icono">✓</div>
+        <span class="reserva-etiqueta">CITA REGISTRADA</span>
+        <h2>Tu solicitud de cita está registrada</h2>
+        <p>
+          La reserva se guardó correctamente y ya aparece en tu historial, pendiente de atención.
+        </p>
+        <div class="reserva-confirmacion-detalle">
+          @if (cita?.id) {
+            <p><strong>Número de reserva:</strong> #{{ cita?.id }}</p>
+          }
+          <p><strong>Servicio:</strong> {{ cita?.servicioNombre || servicioElegido?.nombre }}</p>
+          <p><strong>Profesional:</strong> {{ cita?.medicoNombre || medicoElegido?.nombre }}</p>
+          <p><strong>Sede:</strong> {{ cita?.sede || v.sede }}</p>
+          <p>
+            <strong>Fecha y hora:</strong>
+            {{ cita?.fechaHora || v.fecha + 'T' + v.hora | fechaHora: 'full' }}
+          </p>
+          <p><strong>Duración:</strong> {{ servicioElegido?.duracionMinutos }} minutos</p>
+          <p><strong>Correo de contacto:</strong> {{ correo }}</p>
+          <p><strong>Estado:</strong> Pendiente</p>
+        </div>
+        <div class="acciones">
+          <button (click)="nuevaReserva()" class="btn" type="button">Reservar otra cita</button>
+          <button (click)="verHistorial()" class="btn btn-secundario" type="button">
+            Ver historial
+          </button>
+        </div>
+      </section>
+    }
   }
 
   @if (mensaje()) {
-  <p class="exito" role="status">{{ mensaje() }}</p>
+    <p class="exito" role="status">{{ mensaje() }}</p>
   }
   @if (error() && paso() !== 'revision') {
-  <p class="error" role="alert">{{ error() }}</p>
+    <p class="error" role="alert">{{ error() }}</p>
   }
 
   <section #historial class="box tabla-scroll reserva-historial">
     <h2 class="titulo-form">Historial de reservas</h2>
     @if (reservas().length === 0) {
-    <p class="vacio">Aún no tienes reservas.</p>
+      <p class="vacio">Aún no tienes reservas.</p>
     } @else {
-    <table>
-      <thead>
-      <tr>
-        <th>Servicio</th>
-        <th>Médico</th>
-        <th>Sede</th>
-        <th>Fecha y hora</th>
-        <th>Motivo</th>
-        <th>Precio</th>
-        <th>Estado</th>
-        <th>Acciones</th>
-      </tr>
-      </thead>
-      <tbody>
-      @for (reserva of reservas(); track reserva.id) {
-      <tr>
-        <td>{{ reserva.servicioNombre }}</td>
-        <td>{{ reserva.medicoNombre || 'Sin médico asignado' }}</td>
-        <td>{{ reserva.sede || 'Por confirmar' }}</td>
-        <td>{{ reserva.fechaHora | fechaHora }}</td>
-        <td>{{ reserva.motivoConsulta || 'No especificado' }}</td>
-        <td>S/ {{ reserva.servicioPrecio.toFixed(2) }}</td>
-        <td>
-          <app-estado-reserva [estado]="reserva.estado" />
-        </td>
-        <td class="celda-acciones">
-          @if (reserva.estado === 'PENDIENTE' && !citaPasada(reserva)) {
-          <button (click)="cancelar(reserva)" class="btn btn-chico btn-secundario" type="button">
-            Cancelar
-          </button>
+      <table>
+        <thead>
+          <tr>
+            <th>Servicio</th>
+            <th>Médico</th>
+            <th>Sede</th>
+            <th>Fecha y hora</th>
+            <th>Motivo</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (reserva of reservas(); track reserva.id) {
+            <tr>
+              <td>{{ reserva.servicioNombre }}</td>
+              <td>{{ reserva.medicoNombre || 'Sin médico asignado' }}</td>
+              <td>{{ reserva.sede || 'Por confirmar' }}</td>
+              <td>{{ reserva.fechaHora | fechaHora }}</td>
+              <td>{{ reserva.motivoConsulta || 'No especificado' }}</td>
+              <td>S/ {{ reserva.servicioPrecio.toFixed(2) }}</td>
+              <td>
+                <app-estado-reserva [estado]="reserva.estado" />
+              </td>
+              <td class="celda-acciones">
+                @if (reserva.estado === 'PENDIENTE' && !citaPasada(reserva)) {
+                  <button
+                    (click)="cancelar(reserva)"
+                    class="btn btn-chico btn-secundario"
+                    type="button"
+                  >
+                    Cancelar
+                  </button>
+                }
+              </td>
+            </tr>
           }
-        </td>
-      </tr>
-      }
-      </tbody>
-    </table>
+        </tbody>
+      </table>
     }
   </section>
 </main>

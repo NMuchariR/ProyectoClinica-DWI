@@ -5,6 +5,7 @@ const ETIQUETAS: Record<EstadoPago, string> = {
   PENDIENTE: 'Por pagar',
   PAGADO: 'Pagado',
   ANULADO: 'Anulado',
+  REEMBOLSADO: 'Reembolsado',
 };
 
 @Component({

@@ -1,53 +1,58 @@
 .estado.pendiente {
-  background: #FFF1D6;
-  color: #9A6A00;
+  background: #fff1d6;
+  color: #9a6a00;
 }
 
 .estado.atendida {
-  background: #E3F4E8;
-  color: #1F7A3E;
+  background: #e3f4e8;
+  color: #1f7a3e;
 }
 
 .estado.cancelada {
-  background: #FBE9E7;
-  color: #A8443C;
+  background: #fbe9e7;
+  color: #a8443c;
+}
+
+.estado.no_asistio {
+  background: #f1e4dc;
+  color: #8a8078;
 }
 
 .vacio {
-  color: #8A8078;
+  color: #8a8078;
   padding: 12px 0;
 }
 
 .campo select {
   padding: 10px 12px;
-  border: 1px solid #E0D6CE;
+  border: 1px solid #e0d6ce;
   border-radius: 8px;
   font-size: 15px;
   font-family: inherit;
-  background: #FFFFFF;
+  background: #ffffff;
 }
 
-.campo input[type="date"] {
+.campo input[type='date'] {
   padding: 10px 12px;
-  border: 1px solid #E0D6CE;
+  border: 1px solid #e0d6ce;
   border-radius: 8px;
   font-size: 15px;
   font-family: inherit;
 }
 
-.campo input[type="date"]:focus {
+.campo input[type='date']:focus {
   outline: none;
-  border-color: #B3283D;
+  border-color: #b3283d;
 }
 
 .campo select:focus {
   outline: none;
-  border-color: #B3283D;
+  border-color: #b3283d;
 }
 
 .campo textarea {
   padding: 10px 12px;
-  border: 1px solid #E0D6CE;
+  border: 1px solid #e0d6ce;
   border-radius: 8px;
   font-size: 15px;
   font-family: inherit;
@@ -55,20 +60,20 @@
 
 .campo textarea:focus {
   outline: none;
-  border-color: #B3283D;
+  border-color: #b3283d;
 }
 
-.campo input[type="datetime-local"] {
+.campo input[type='datetime-local'] {
   padding: 10px 12px;
-  border: 1px solid #E0D6CE;
+  border: 1px solid #e0d6ce;
   border-radius: 8px;
   font-size: 15px;
   font-family: inherit;
 }
 
-.campo input[type="datetime-local"]:focus {
+.campo input[type='datetime-local']:focus {
   outline: none;
-  border-color: #B3283D;
+  border-color: #b3283d;
 }
 
 .reserva-panel {
@@ -89,28 +94,28 @@
 
 .reserva-titulo p,
 .reserva-ayuda {
-  color: #8A8078;
+  color: #8a8078;
   font-size: 14px;
 }
 
 .reserva-etiqueta {
-  color: #B3283D;
+  color: #b3283d;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
 }
 
 .reserva-paso {
   flex: 0 0 auto;
   border-radius: 999px;
-  background: #F8EBE5;
-  color: #8C1F30;
+  background: #f8ebe5;
+  color: #8c1f30;
   padding: 8px 12px;
   font-size: 13px;
 }
 
 .campo-label {
-  color: #2E2A26;
+  color: #2e2a26;
   font-size: 14px;
   font-weight: 600;
 }
@@ -124,30 +129,33 @@
 .reserva-hora {
   min-width: 84px;
   padding: 10px 14px;
-  border: 1px solid #E0D6CE;
+  border: 1px solid #e0d6ce;
   border-radius: 8px;
-  background: #FFFFFF;
-  color: #594F49;
+  background: #ffffff;
+  color: #594f49;
   font: inherit;
   cursor: pointer;
-  transition: background .15s, border-color .15s, color .15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
 }
 
 .reserva-hora:hover {
-  border-color: #B3283D;
+  border-color: #b3283d;
 }
 
 .reserva-hora.seleccionada {
-  border-color: #B3283D;
-  background: #B3283D;
-  color: #FFFFFF;
+  border-color: #b3283d;
+  background: #b3283d;
+  color: #ffffff;
 }
 
 .reserva-nota {
   border-radius: 8px;
-  background: #F8EBE5;
+  background: #f8ebe5;
   padding: 14px 16px;
-  color: #594F49;
+  color: #594f49;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -158,14 +166,14 @@
 }
 
 .reserva-datos {
-  border: 1px solid #F1E4DC;
+  border: 1px solid #f1e4dc;
   border-radius: 10px;
   padding: 20px;
 }
 
 .reserva-datos h3 {
   margin-bottom: 16px;
-  color: #2E2A26;
+  color: #2e2a26;
   font-size: 18px;
 }
 
@@ -181,13 +189,13 @@
 
 .reserva-datos dt {
   margin-bottom: 4px;
-  color: #8A8078;
+  color: #8a8078;
   font-size: 13px;
 }
 
 .reserva-datos dd {
   overflow-wrap: anywhere;
-  color: #2E2A26;
+  color: #2e2a26;
   font-size: 15px;
 }
 
@@ -205,7 +213,7 @@
   justify-items: center;
   gap: 12px;
   margin-bottom: 24px;
-  border: 1px solid #D5E8D8;
+  border: 1px solid #d5e8d8;
   text-align: center;
 }
 
@@ -215,19 +223,19 @@
   height: 54px;
   place-items: center;
   border-radius: 50%;
-  background: #E3F4E8;
-  color: #1F7A3E;
+  background: #e3f4e8;
+  color: #1f7a3e;
   font-size: 30px;
   font-weight: 700;
 }
 
 .reserva-confirmacion h2 {
-  color: #2E2A26;
+  color: #2e2a26;
   font-size: 26px;
 }
 
 .reserva-confirmacion > p {
-  color: #8A8078;
+  color: #8a8078;
 }
 
 .reserva-confirmacion-detalle {
@@ -237,7 +245,7 @@
   margin: 8px 0;
   padding: 18px;
   border-radius: 10px;
-  background: #FBF3E7;
+  background: #fbf3e7;
   text-align: left;
 }
 
@@ -264,7 +272,7 @@
 
 .admin-citas-cabecera p,
 .admin-citas-cantidad {
-  color: #8A8078;
+  color: #8a8078;
   font-size: 13px;
 }
 
@@ -274,14 +282,14 @@
 
 .admin-busqueda input {
   padding: 10px 12px;
-  border: 1px solid #E0D6CE;
+  border: 1px solid #e0d6ce;
   border-radius: 8px;
   font: inherit;
 }
 
 .admin-busqueda input:focus {
   outline: none;
-  border-color: #B3283D;
+  border-color: #b3283d;
 }
 
 .admin-citas-cantidad {

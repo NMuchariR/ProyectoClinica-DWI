@@ -13,38 +13,38 @@
         <label>Nombre</label>
         <input formControlName="nombre" />
         @if (errores().nombre) {
-        <span class="error-campo">{{ errores().nombre }}</span>
+          <span class="error-campo">{{ errores().nombre }}</span>
         }
 
         <label>Apellido</label>
         <input formControlName="apellido" />
         @if (errores().apellido) {
-        <span class="error-campo">{{ errores().apellido }}</span>
+          <span class="error-campo">{{ errores().apellido }}</span>
         }
 
         <label>Correo</label>
         <input formControlName="correo" type="email" />
         @if (errores().correo) {
-        <span class="error-campo">{{ errores().correo }}</span>
+          <span class="error-campo">{{ errores().correo }}</span>
         }
 
         <label>Contraseña</label>
         <input formControlName="password" type="password" />
         @if (errores().password) {
-        <span class="error-campo">{{ errores().password }}</span>
+          <span class="error-campo">{{ errores().password }}</span>
         }
 
         <label>Confirmar contraseña</label>
         <input formControlName="confirmar" type="password" />
         @if (errores().confirmar) {
-        <span class="error-campo">{{ errores().confirmar }}</span>
+          <span class="error-campo">{{ errores().confirmar }}</span>
         }
 
         @if (error()) {
-        <p class="error">{{ error() }}</p>
+          <p class="error">{{ error() }}</p>
         }
         @if (exito()) {
-        <p class="ok">{{ exito() }}</p>
+          <p class="ok">{{ exito() }}</p>
         }
 
         <button class="btn" type="submit">Crear cuenta</button>

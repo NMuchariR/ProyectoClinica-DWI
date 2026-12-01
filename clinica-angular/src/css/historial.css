@@ -11,17 +11,17 @@
   gap: 16px;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid #F1E4DC;
+  border-bottom: 1px solid #f1e4dc;
 }
 
 .atencion-cabecera h2 {
   margin-bottom: 4px;
-  color: #B3283D;
+  color: #b3283d;
   font-size: 20px;
 }
 
 .atencion-cabecera p {
-  color: #8A8078;
+  color: #8a8078;
   font-size: 14px;
 }
 
@@ -32,10 +32,10 @@
 
 .atencion-datos dt {
   margin-bottom: 4px;
-  color: #B3283D;
+  color: #b3283d;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
@@ -46,12 +46,12 @@
 
 .atencion-receta {
   padding-left: 12px;
-  border-left: 4px solid #B3283D;
+  border-left: 4px solid #b3283d;
 }
 
 .atencion-pie {
   margin-top: 16px;
-  color: #8A8078;
+  color: #8a8078;
   font-size: 12px;
 }
 
@@ -81,7 +81,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    background: #FFFFFF !important;
+    background: #ffffff !important;
     box-shadow: none;
   }
 
@@ -111,7 +111,7 @@ a.btn {
 
 .aviso-bloqueo {
   margin-bottom: 12px;
-  color: #8A8078;
+  color: #8a8078;
 }
 
 @media (max-width: 600px) {

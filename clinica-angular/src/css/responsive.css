@@ -26,7 +26,10 @@ textarea {
     transform: translateX(-105%);
     visibility: hidden;
     box-shadow: none;
-    transition: transform 0.25s ease, visibility 0s linear 0.25s, box-shadow 0.25s ease;
+    transition:
+      transform 0.25s ease,
+      visibility 0s linear 0.25s,
+      box-shadow 0.25s ease;
   }
 
   .dash .side.side-abierto {

@@ -2,7 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
-import { contrasenasCoinciden, REGEX_CORREO, textoObligatorio } from '../../../shared/utils/validadores';
+import {
+  contrasenasCoinciden,
+  REGEX_CORREO,
+  textoObligatorio,
+} from '../../../shared/utils/validadores';
 
 interface ErroresRegistro {
   nombre?: string;

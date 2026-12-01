@@ -3,112 +3,112 @@
     <h1>Notificaciones</h1>
     <p>
       {{
-      esAdmin
-      ? 'Revisa lo que ocurre en la clínica y envía avisos a los pacientes.'
-      : 'Avisos sobre tus citas, pagos y atenciones.'
+        esAdmin
+          ? 'Revisa lo que ocurre en la clínica y envía avisos a los pacientes.'
+          : 'Avisos sobre tus citas, pagos y atenciones.'
       }}
     </p>
   </header>
 
   @if (esAdmin) {
-  <section class="box">
-    <h2 class="titulo-form">Enviar aviso a pacientes</h2>
+    <section class="box">
+      <h2 class="titulo-form">Enviar aviso a pacientes</h2>
 
-    <form (ngSubmit)="enviarAviso()" [formGroup]="formulario" class="form-servicio" novalidate>
-      <div class="campo campo-ancho">
-        <label for="aviso-destinatario">Destinatario</label>
-        <select formControlName="destinatario" id="aviso-destinatario">
-          <option value="">Todos los pacientes</option>
-          @for (paciente of pacientes(); track paciente.id) {
-          <option [value]="paciente.id">
-            {{ paciente.nombre }} {{ paciente.apellido }} · {{ paciente.correo }}
-          </option>
+      <form (ngSubmit)="enviarAviso()" [formGroup]="formulario" class="form-servicio" novalidate>
+        <div class="campo campo-ancho">
+          <label for="aviso-destinatario">Destinatario</label>
+          <select formControlName="destinatario" id="aviso-destinatario">
+            <option value="">Todos los pacientes</option>
+            @for (paciente of pacientes(); track paciente.id) {
+              <option [value]="paciente.id">
+                {{ paciente.nombre }} {{ paciente.apellido }} · {{ paciente.correo }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="campo campo-ancho">
+          <label for="aviso-titulo">Título *</label>
+          <input
+            [attr.aria-invalid]="!!mensajeError('titulo')"
+            formControlName="titulo"
+            id="aviso-titulo"
+            type="text"
+          />
+          @if (mensajeError('titulo')) {
+            <span class="error-campo">{{ mensajeError('titulo') }}</span>
           }
-        </select>
-      </div>
+        </div>
 
-      <div class="campo campo-ancho">
-        <label for="aviso-titulo">Título *</label>
-        <input
-          [attr.aria-invalid]="!!mensajeError('titulo')"
-          formControlName="titulo"
-          id="aviso-titulo"
-          type="text"
-        />
-        @if (mensajeError('titulo')) {
-        <span class="error-campo">{{ mensajeError('titulo') }}</span>
-        }
-      </div>
+        <div class="campo campo-ancho">
+          <label for="aviso-mensaje">Mensaje *</label>
+          <textarea
+            [attr.aria-invalid]="!!mensajeError('mensaje')"
+            formControlName="mensaje"
+            id="aviso-mensaje"
+            rows="3"
+          ></textarea>
+          @if (mensajeError('mensaje')) {
+            <span class="error-campo">{{ mensajeError('mensaje') }}</span>
+          }
+        </div>
 
-      <div class="campo campo-ancho">
-        <label for="aviso-mensaje">Mensaje *</label>
-        <textarea
-          [attr.aria-invalid]="!!mensajeError('mensaje')"
-          formControlName="mensaje"
-          id="aviso-mensaje"
-          rows="3"
-        ></textarea>
-        @if (mensajeError('mensaje')) {
-        <span class="error-campo">{{ mensajeError('mensaje') }}</span>
-        }
-      </div>
+        <div class="acciones campo-ancho">
+          <button [disabled]="enviando()" class="btn" type="submit">
+            {{ enviando() ? 'Enviando...' : 'Enviar aviso' }}
+          </button>
+        </div>
+      </form>
 
-      <div class="acciones campo-ancho">
-        <button [disabled]="enviando()" class="btn" type="submit">
-          {{ enviando() ? 'Enviando...' : 'Enviar aviso' }}
-        </button>
-      </div>
-    </form>
-
-    @if (mensaje()) {
-    <p class="exito" role="status">{{ mensaje() }}</p>
-    }
-    @if (errorAviso()) {
-    <p class="error" role="alert">{{ errorAviso() }}</p>
-    }
-  </section>
+      @if (mensaje()) {
+        <p class="exito" role="status">{{ mensaje() }}</p>
+      }
+      @if (errorAviso()) {
+        <p class="error" role="alert">{{ errorAviso() }}</p>
+      }
+    </section>
   }
 
   @if (error()) {
-  <p class="error" role="alert">{{ error() }}</p>
+    <p class="error" role="alert">{{ error() }}</p>
   }
 
   @if (cargando()) {
-  <p class="vacio">Cargando notificaciones...</p>
+    <p class="vacio">Cargando notificaciones...</p>
   } @else if (notificaciones().length === 0) {
-  <section class="box">
-    <p class="vacio">No tienes notificaciones por ahora.</p>
-  </section>
+    <section class="box">
+      <p class="vacio">No tienes notificaciones por ahora.</p>
+    </section>
   } @else {
-  @if (hayNoLeidas()) {
-  <div class="notificaciones-acciones">
-    <button (click)="marcarTodas()" class="btn btn-secundario" type="button">
-      Marcar todas como leídas
-    </button>
-  </div>
-  }
-
-  <div class="notificacion-lista">
-    @for (notificacion of notificaciones(); track notificacion.id) {
-    <article [class.notificacion-nueva]="!notificacion.leida" class="box notificacion">
-      <div>
-        <h2>{{ notificacion.titulo }}</h2>
-        <p>{{ notificacion.mensaje }}</p>
-        <small>
-          {{ notificacion.fechaCreacion | fechaHora }}{{ notificacion.leida ? '' : ' · Nueva' }}
-        </small>
+    @if (hayNoLeidas()) {
+      <div class="notificaciones-acciones">
+        <button (click)="marcarTodas()" class="btn btn-secundario" type="button">
+          Marcar todas como leídas
+        </button>
       </div>
-      @if (!notificacion.leida) {
-      <button
-        (click)="marcarLeida(notificacion)"
-        class="btn btn-chico btn-secundario"
-        type="button"
-      >
-        Marcar como leída
-      </button>
-      }
-    </article>
     }
-  </div>
+
+    <div class="notificacion-lista">
+      @for (notificacion of notificaciones(); track notificacion.id) {
+        <article [class.notificacion-nueva]="!notificacion.leida" class="box notificacion">
+          <div>
+            <h2>{{ notificacion.titulo }}</h2>
+            <p>{{ notificacion.mensaje }}</p>
+            <small>
+              {{ notificacion.fechaCreacion | fechaHora }}{{ notificacion.leida ? '' : ' · Nueva' }}
+            </small>
+          </div>
+          @if (!notificacion.leida) {
+            <button
+              (click)="marcarLeida(notificacion)"
+              class="btn btn-chico btn-secundario"
+              type="button"
+            >
+              Marcar como leída
+            </button>
+          }
+        </article>
+      }
+    </div>
   }
 </main>

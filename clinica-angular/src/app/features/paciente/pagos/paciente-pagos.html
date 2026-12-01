@@ -5,99 +5,105 @@
   </header>
 
   @if (error()) {
-  <p class="error" role="alert">{{ error() }}</p>
+    <p class="error" role="alert">{{ error() }}</p>
   }
   @if (mensaje()) {
-  <p class="exito" role="status">{{ mensaje() }}</p>
+    <p class="exito" role="status">{{ mensaje() }}</p>
   }
 
   @if (pagoAPagar(); as pago) {
-  <section class="box">
-    <h2 class="titulo-form">Pagar {{ pago.servicioNombre }}</h2>
-    <p class="aviso-bloqueo">
-      Cita del {{ pago.fechaHoraCita | fechaHora }} · Monto:
-      <strong>S/ {{ pago.monto.toFixed(2) }}</strong>
-    </p>
+    <section class="box">
+      <h2 class="titulo-form">Pagar {{ pago.servicioNombre }}</h2>
+      <p class="aviso-bloqueo">
+        Cita del {{ pago.fechaHoraCita | fechaHora }} · Monto:
+        <strong>S/ {{ pago.monto.toFixed(2) }}</strong>
+      </p>
 
-    <fieldset class="metodos-pago">
-      <legend>Método de pago</legend>
-      <label class="metodo">
-        <input [formControl]="metodo" name="metodo" type="radio" value="TARJETA" />
-        Tarjeta
-      </label>
-      <label class="metodo">
-        <input [formControl]="metodo" name="metodo" type="radio" value="YAPE" />
-        Yape
-      </label>
-    </fieldset>
+      <fieldset class="metodos-pago">
+        <legend>Método de pago</legend>
+        <label class="metodo">
+          <input [formControl]="metodo" name="metodo" type="radio" value="TARJETA" />
+          Tarjeta
+        </label>
+        <label class="metodo">
+          <input [formControl]="metodo" name="metodo" type="radio" value="YAPE" />
+          Yape
+        </label>
+      </fieldset>
 
-    <p class="nota-pruebas">
-      Entorno de pruebas: no se realiza ningún cobro real ni se solicitan datos de tarjeta.
-    </p>
+      <p class="nota-pruebas">
+        Entorno de pruebas: no se realiza ningún cobro real ni se solicitan datos de tarjeta.
+      </p>
 
-    <div class="acciones">
-      <button (click)="confirmarPago()" [disabled]="procesando()" class="btn" type="button">
-        {{ procesando() ? 'Procesando...' : 'Confirmar pago' }}
-      </button>
-      <button (click)="cancelarPago()" class="btn btn-secundario" type="button">Cancelar</button>
-    </div>
-  </section>
+      <div class="acciones">
+        <button (click)="confirmarPago()" [disabled]="procesando()" class="btn" type="button">
+          {{ procesando() ? 'Procesando...' : 'Confirmar pago' }}
+        </button>
+        <button (click)="cancelarPago()" class="btn btn-secundario" type="button">Cancelar</button>
+      </div>
+    </section>
   }
 
   @if (comprobante(); as c) {
-  <app-comprobante-pago (cerrar)="cerrarComprobante()" [pago]="c" />
+    <app-comprobante-pago (cerrar)="cerrarComprobante()" [pago]="c" />
   }
 
   <section class="box tabla-scroll">
     @if (cargando()) {
-    <p class="vacio">Cargando tus pagos...</p>
+      <p class="vacio">Cargando tus pagos...</p>
     } @else if (pagos().length === 0) {
-    <p class="vacio">Aún no tienes pagos. Se generan automáticamente al reservar una cita.</p>
-    <a class="btn" routerLink="/paciente/reservas">Reservar una cita</a>
+      <p class="vacio">Aún no tienes pagos. Se generan automáticamente al reservar una cita.</p>
+      <a class="btn" routerLink="/paciente/reservas">Reservar una cita</a>
     } @else {
-    <div class="resumen-pagos">
-      <span>Por pagar: <strong>S/ {{ porPagar().toFixed(2) }}</strong></span>
-      <span>Pagado: <strong>S/ {{ pagado().toFixed(2) }}</strong></span>
-    </div>
+      <div class="resumen-pagos">
+        <span
+          >Por pagar: <strong>S/ {{ porPagar().toFixed(2) }}</strong></span
+        >
+        <span
+          >Pagado: <strong>S/ {{ pagado().toFixed(2) }}</strong></span
+        >
+      </div>
 
-    <table>
-      <thead>
-      <tr>
-        <th>Servicio</th>
-        <th>Fecha de cita</th>
-        <th>Monto</th>
-        <th>Método</th>
-        <th>Estado</th>
-        <th>Acciones</th>
-      </tr>
-      </thead>
-      <tbody>
-      @for (pago of pagos(); track pago.id) {
-      <tr>
-        <td>{{ pago.servicioNombre }}</td>
-        <td>{{ pago.fechaHoraCita | fechaHora }}</td>
-        <td>S/ {{ pago.monto.toFixed(2) }}</td>
-        <td>{{ etiquetaMetodo(pago.metodo) }}</td>
-        <td>
-          <app-estado-pago [estado]="pago.estado" />
-        </td>
-        <td class="celda-acciones">
-          @if (puedePagar(pago)) {
-          <button (click)="elegirPago(pago)" class="btn btn-chico" type="button">Pagar</button>
-          } @else if (pago.estado === 'PAGADO') {
-          <button
-            (click)="verComprobante(pago)"
-            class="btn btn-chico btn-secundario"
-            type="button"
-          >
-            Comprobante
-          </button>
+      <table>
+        <thead>
+          <tr>
+            <th>Servicio</th>
+            <th>Fecha de cita</th>
+            <th>Monto</th>
+            <th>Método</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (pago of pagos(); track pago.id) {
+            <tr>
+              <td>{{ pago.servicioNombre }}</td>
+              <td>{{ pago.fechaHoraCita | fechaHora }}</td>
+              <td>S/ {{ pago.monto.toFixed(2) }}</td>
+              <td>{{ etiquetaMetodo(pago.metodo) }}</td>
+              <td>
+                <app-estado-pago [estado]="pago.estado" />
+              </td>
+              <td class="celda-acciones">
+                @if (puedePagar(pago)) {
+                  <button (click)="elegirPago(pago)" class="btn btn-chico" type="button">
+                    Pagar
+                  </button>
+                } @else if (pago.estado === 'PAGADO') {
+                  <button
+                    (click)="verComprobante(pago)"
+                    class="btn btn-chico btn-secundario"
+                    type="button"
+                  >
+                    Comprobante
+                  </button>
+                }
+              </td>
+            </tr>
           }
-        </td>
-      </tr>
-      }
-      </tbody>
-    </table>
+        </tbody>
+      </table>
     }
   </section>
 </main>

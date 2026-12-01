@@ -1,7 +1,16 @@
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { distinctUntilChanged, finalize, forkJoin, map, merge, of, startWith, switchMap } from 'rxjs';
+import {
+  distinctUntilChanged,
+  finalize,
+  forkJoin,
+  map,
+  merge,
+  of,
+  startWith,
+  switchMap,
+} from 'rxjs';
 import { Medico } from '../../../core/models/medico.model';
 import { Reserva, ReservaRequest } from '../../../core/models/reserva.model';
 import { Servicio } from '../../../core/models/servicio.model';
@@ -297,6 +306,23 @@ export class AdminCitas {
     this.reservasService.cancelarReservaAdmin(reserva.id).subscribe({
       next: () => {
         this.mensaje.set('Cita cancelada. Se conserva en el historial.');
+        this.cargarDatos();
+      },
+      error: (err: Error) => this.error.set(err.message),
+    });
+  }
+
+  protected marcarNoAsistio(reserva: Reserva): void {
+    if (!window.confirm(`¿Marcar que ${reserva.pacienteNombre} no asistió a su cita?`)) {
+      return;
+    }
+
+    this.error.set('');
+    this.mensaje.set('');
+
+    this.reservasService.marcarNoAsistio(reserva.id).subscribe({
+      next: () => {
+        this.mensaje.set('Cita marcada como No asistió.');
         this.cargarDatos();
       },
       error: (err: Error) => this.error.set(err.message),

@@ -1,53 +1,55 @@
 <main class="main">
   <header class="head">
     <h1>Pagos</h1>
-    <p>Verifica los pagos de las citas, registra pagos en la clínica y anula los que corresponda.</p>
+    <p>
+      Verifica los pagos de las citas, registra pagos en la clínica y anula los que corresponda.
+    </p>
   </header>
 
   @if (error()) {
-  <p class="error" role="alert">{{ error() }}</p>
+    <p class="error" role="alert">{{ error() }}</p>
   }
   @if (mensaje()) {
-  <p class="exito" role="status">{{ mensaje() }}</p>
+    <p class="exito" role="status">{{ mensaje() }}</p>
   }
 
   @if (pagoARegistrar(); as pago) {
-  <section class="box">
-    <h2 class="titulo-form">Registrar pago de {{ pago.pacienteNombre }}</h2>
-    <p class="aviso-bloqueo">
-      {{ pago.servicioNombre }} · Cita del {{ pago.fechaHoraCita | fechaHora }} · Monto:
-      <strong>S/ {{ pago.monto.toFixed(2) }}</strong>
-    </p>
+    <section class="box">
+      <h2 class="titulo-form">Registrar pago de {{ pago.pacienteNombre }}</h2>
+      <p class="aviso-bloqueo">
+        {{ pago.servicioNombre }} · Cita del {{ pago.fechaHoraCita | fechaHora }} · Monto:
+        <strong>S/ {{ pago.monto.toFixed(2) }}</strong>
+      </p>
 
-    <fieldset class="metodos-pago">
-      <legend>Método de pago</legend>
-      <label class="metodo">
-        <input [formControl]="metodo" name="metodo-admin" type="radio" value="EFECTIVO" />
-        Efectivo
-      </label>
-      <label class="metodo">
-        <input [formControl]="metodo" name="metodo-admin" type="radio" value="TARJETA" />
-        Tarjeta
-      </label>
-      <label class="metodo">
-        <input [formControl]="metodo" name="metodo-admin" type="radio" value="YAPE" />
-        Yape
-      </label>
-    </fieldset>
+      <fieldset class="metodos-pago">
+        <legend>Método de pago</legend>
+        <label class="metodo">
+          <input [formControl]="metodo" name="metodo-admin" type="radio" value="EFECTIVO" />
+          Efectivo
+        </label>
+        <label class="metodo">
+          <input [formControl]="metodo" name="metodo-admin" type="radio" value="TARJETA" />
+          Tarjeta
+        </label>
+        <label class="metodo">
+          <input [formControl]="metodo" name="metodo-admin" type="radio" value="YAPE" />
+          Yape
+        </label>
+      </fieldset>
 
-    <div class="acciones">
-      <button (click)="confirmarRegistro()" [disabled]="procesando()" class="btn" type="button">
-        {{ procesando() ? 'Registrando...' : 'Registrar pago' }}
-      </button>
-      <button (click)="cancelarRegistro()" class="btn btn-secundario" type="button">
-        Cancelar
-      </button>
-    </div>
-  </section>
+      <div class="acciones">
+        <button (click)="confirmarRegistro()" [disabled]="procesando()" class="btn" type="button">
+          {{ procesando() ? 'Registrando...' : 'Registrar pago' }}
+        </button>
+        <button (click)="cancelarRegistro()" class="btn btn-secundario" type="button">
+          Cancelar
+        </button>
+      </div>
+    </section>
   }
 
   @if (comprobante(); as c) {
-  <app-comprobante-pago (cerrar)="cerrarComprobante()" [pago]="c" />
+    <app-comprobante-pago (cerrar)="cerrarComprobante()" [pago]="c" />
   }
 
   <section class="box tabla-scroll">
@@ -68,69 +70,80 @@
           <option value="PENDIENTE">Por pagar</option>
           <option value="PAGADO">Pagados</option>
           <option value="ANULADO">Anulados</option>
+          <option value="REEMBOLSADO">Reembolsados</option>
         </select>
       </div>
     </div>
 
     @if (cargando()) {
-    <p class="vacio">Cargando pagos...</p>
+      <p class="vacio">Cargando pagos...</p>
     } @else if (pagos().length === 0) {
-    <p class="vacio">Aún no hay pagos registrados.</p>
+      <p class="vacio">Aún no hay pagos registrados.</p>
     } @else {
-    <div class="resumen-pagos">
-      <span>Recaudado: <strong>S/ {{ recaudado().toFixed(2) }}</strong></span>
-      <span>Por cobrar: <strong>S/ {{ porCobrar().toFixed(2) }}</strong></span>
-    </div>
+      <div class="resumen-pagos">
+        <span
+          >Recaudado: <strong>S/ {{ recaudado().toFixed(2) }}</strong></span
+        >
+        <span
+          >Por cobrar: <strong>S/ {{ porCobrar().toFixed(2) }}</strong></span
+        >
+      </div>
 
-    @if (visibles().length === 0) {
-    <p class="vacio">No hay pagos que coincidan con el filtro.</p>
-    } @else {
-    <table>
-      <thead>
-      <tr>
-        <th>Paciente</th>
-        <th>Servicio</th>
-        <th>Fecha de cita</th>
-        <th>Monto</th>
-        <th>Método</th>
-        <th>Estado</th>
-        <th>Acciones</th>
-      </tr>
-      </thead>
-      <tbody>
-      @for (pago of visibles(); track pago.id) {
-      <tr>
-        <td>{{ pago.pacienteNombre }}<br /><small>{{ pago.pacienteCorreo }}</small></td>
-        <td>{{ pago.servicioNombre }}</td>
-        <td>{{ pago.fechaHoraCita | fechaHora }}</td>
-        <td>S/ {{ pago.monto.toFixed(2) }}</td>
-        <td>{{ etiquetaMetodo(pago.metodo) }}</td>
-        <td>
-          <app-estado-pago [estado]="pago.estado" />
-        </td>
-        <td class="celda-acciones">
-          @if (puedePagar(pago)) {
-          <button (click)="elegirRegistro(pago)" class="btn btn-chico" type="button">
-            Registrar pago
-          </button>
-          } @else if (pago.estado === 'PAGADO') {
-          <button
-            (click)="verComprobante(pago)"
-            class="btn btn-chico btn-secundario"
-            type="button"
-          >
-            Comprobante
-          </button>
-          <button (click)="anular(pago)" class="btn btn-chico btn-secundario" type="button">
-            Anular
-          </button>
-          }
-        </td>
-      </tr>
+      @if (visibles().length === 0) {
+        <p class="vacio">No hay pagos que coincidan con el filtro.</p>
+      } @else {
+        <table>
+          <thead>
+            <tr>
+              <th>Paciente</th>
+              <th>Servicio</th>
+              <th>Fecha de cita</th>
+              <th>Monto</th>
+              <th>Método</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (pago of visibles(); track pago.id) {
+              <tr>
+                <td>
+                  {{ pago.pacienteNombre }}<br /><small>{{ pago.pacienteCorreo }}</small>
+                </td>
+                <td>{{ pago.servicioNombre }}</td>
+                <td>{{ pago.fechaHoraCita | fechaHora }}</td>
+                <td>S/ {{ pago.monto.toFixed(2) }}</td>
+                <td>{{ etiquetaMetodo(pago.metodo) }}</td>
+                <td>
+                  <app-estado-pago [estado]="pago.estado" />
+                </td>
+                <td class="celda-acciones">
+                  @if (puedePagar(pago)) {
+                    <button (click)="elegirRegistro(pago)" class="btn btn-chico" type="button">
+                      Registrar pago
+                    </button>
+                  } @else if (pago.estado === 'PAGADO') {
+                    <button
+                      (click)="verComprobante(pago)"
+                      class="btn btn-chico btn-secundario"
+                      type="button"
+                    >
+                      Comprobante
+                    </button>
+                    <button
+                      (click)="anular(pago)"
+                      class="btn btn-chico btn-secundario"
+                      type="button"
+                    >
+                      Anular
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
       }
-      </tbody>
-    </table>
-    }
     }
   </section>
 </main>

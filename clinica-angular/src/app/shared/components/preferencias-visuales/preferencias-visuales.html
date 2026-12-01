@@ -1,32 +1,32 @@
 <div class="preferencias-visuales">
   @if (abierto()) {
-  <button
-    (click)="cerrarPanel()"
-    aria-label="Cerrar opciones de apariencia"
-    class="preferencias-fondo"
-    type="button"
-  ></button>
-  <section aria-label="Opciones de apariencia" class="preferencias-panel">
-    <h2>Apariencia</h2>
-    <label class="preferencias-opcion">
-      <span>Modo noche</span>
-      <input
-        (change)="cambiarPreferencia('modoNoche')"
-        [checked]="preferencias().modoNoche"
-        role="switch"
-        type="checkbox"
-      />
-    </label>
-    <label class="preferencias-opcion">
-      <span>Alto contraste</span>
-      <input
-        (change)="cambiarPreferencia('altoContraste')"
-        [checked]="preferencias().altoContraste"
-        role="switch"
-        type="checkbox"
-      />
-    </label>
-  </section>
+    <button
+      (click)="cerrarPanel()"
+      aria-label="Cerrar opciones de apariencia"
+      class="preferencias-fondo"
+      type="button"
+    ></button>
+    <section aria-label="Opciones de apariencia" class="preferencias-panel">
+      <h2>Apariencia</h2>
+      <label class="preferencias-opcion">
+        <span>Modo noche</span>
+        <input
+          (change)="cambiarPreferencia('modoNoche')"
+          [checked]="preferencias().modoNoche"
+          role="switch"
+          type="checkbox"
+        />
+      </label>
+      <label class="preferencias-opcion">
+        <span>Alto contraste</span>
+        <input
+          (change)="cambiarPreferencia('altoContraste')"
+          [checked]="preferencias().altoContraste"
+          role="switch"
+          type="checkbox"
+        />
+      </label>
+    </section>
   }
   <button
     (click)="alternarPanel()"

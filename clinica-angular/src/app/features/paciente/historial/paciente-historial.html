@@ -5,71 +5,73 @@
   </header>
 
   @if (error()) {
-  <p class="error" role="alert">{{ error() }}</p>
+    <p class="error" role="alert">{{ error() }}</p>
   }
 
   @if (cargando()) {
-  <p class="vacio">Cargando tu historial...</p>
+    <p class="vacio">Cargando tu historial...</p>
   } @else if (atenciones().length === 0 && !error()) {
-  <section class="box">
-    <p class="vacio">
-      Aún no tienes atenciones registradas. Cuando la clínica registre una consulta, aparecerá aquí.
-    </p>
-    <a class="btn" routerLink="/paciente/reservas">Reservar una cita</a>
-  </section>
+    <section class="box">
+      <p class="vacio">
+        Aún no tienes atenciones registradas. Cuando la clínica registre una consulta, aparecerá
+        aquí.
+      </p>
+      <a class="btn" routerLink="/paciente/reservas">Reservar una cita</a>
+    </section>
   } @else {
-  <div class="historial-lista">
-    @for (atencion of atenciones(); track atencion.id) {
-    <article [class.imprimir-area]="imprimiendoId() === atencion.id" class="box atencion">
-      <div class="solo-impresion">
-        <h2>Clínica InnovaSalud</h2>
-        <p>Paciente: {{ paciente?.nombre }} {{ paciente?.apellido }}</p>
-      </div>
+    <div class="historial-lista">
+      @for (atencion of atenciones(); track atencion.id) {
+        <article [class.imprimir-area]="imprimiendoId() === atencion.id" class="box atencion">
+          <div class="solo-impresion">
+            <h2>Clínica InnovaSalud</h2>
+            <p>Paciente: {{ paciente?.nombre }} {{ paciente?.apellido }}</p>
+          </div>
 
-      <header class="atencion-cabecera">
-        <div>
-          <h2>{{ atencion.servicioNombre }}</h2>
-          <p>{{ atencion.fechaHoraCita | fechaHora }}</p>
-          <p>
-            {{ atencion.medicoNombre }}{{ atencion.medicoEspecialidad ? ' · ' + atencion.medicoEspecialidad : '' }}{{
-            atencion.sede ? ' · ' + atencion.sede : '' }}
-          </p>
-        </div>
-        <button
-          (click)="imprimir(atencion)"
-          class="btn btn-chico btn-secundario sin-impresion"
-          type="button"
-        >
-          Imprimir
-        </button>
-      </header>
+          <header class="atencion-cabecera">
+            <div>
+              <h2>{{ atencion.servicioNombre }}</h2>
+              <p>{{ atencion.fechaHoraCita | fechaHora }}</p>
+              <p>
+                {{ atencion.medicoNombre
+                }}{{ atencion.medicoEspecialidad ? ' · ' + atencion.medicoEspecialidad : ''
+                }}{{ atencion.sede ? ' · ' + atencion.sede : '' }}
+              </p>
+            </div>
+            <button
+              (click)="imprimir(atencion)"
+              class="btn btn-chico btn-secundario sin-impresion"
+              type="button"
+            >
+              Imprimir
+            </button>
+          </header>
 
-      <dl class="atencion-datos">
-        <div>
-          <dt>Diagnóstico</dt>
-          <dd>{{ atencion.diagnostico }}</dd>
-        </div>
-        <div>
-          <dt>Tratamiento</dt>
-          <dd>{{ atencion.tratamiento }}</dd>
-        </div>
-        @if (atencion.receta) {
-        <div class="atencion-receta">
-          <dt>Receta</dt>
-          <dd>{{ atencion.receta }}</dd>
-        </div>
-        }
-        @if (atencion.observaciones) {
-        <div>
-          <dt>Observaciones</dt>
-          <dd>{{ atencion.observaciones }}</dd>
-        </div>
-        }
-      </dl>
+          <dl class="atencion-datos">
+            <div>
+              <dt>Diagnóstico</dt>
+              <dd>{{ atencion.diagnostico }}</dd>
+            </div>
+            <div>
+              <dt>Tratamiento</dt>
+              <dd>{{ atencion.tratamiento }}</dd>
+            </div>
+            @if (atencion.receta) {
+              <div class="atencion-receta">
+                <dt>Receta</dt>
+                <dd>{{ atencion.receta }}</dd>
+              </div>
+            }
+            @if (atencion.observaciones) {
+              <div>
+                <dt>Observaciones</dt>
+                <dd>{{ atencion.observaciones }}</dd>
+              </div>
+            }
+          </dl>
 
-      <p class="atencion-pie">Registrado el {{ atencion.fechaRegistro | fechaHora }}</p>
-    </article>
-    }
-  </div>
+          <p class="atencion-pie">Registrado el {{ atencion.fechaRegistro | fechaHora }}</p>
+        </article>
+      }
+    </div>
   }
 </main>

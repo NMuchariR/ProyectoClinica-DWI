@@ -54,4 +54,11 @@ export class ReservasService {
       leerError: true,
     });
   }
+
+  marcarNoAsistio(id: number): Observable<Reserva> {
+    return this.api.put<Reserva>(`/api/admin/reservas/${id}/no-asistio`, null, {
+      error: 'No se pudo marcar la cita como no asistida',
+      leerError: true,
+    });
+  }
 }

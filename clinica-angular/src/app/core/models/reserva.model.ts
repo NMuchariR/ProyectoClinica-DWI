@@ -1,4 +1,4 @@
-export type EstadoReserva = 'PENDIENTE' | 'ATENDIDA' | 'CANCELADA';
+export type EstadoReserva = 'PENDIENTE' | 'ATENDIDA' | 'CANCELADA' | 'NO_ASISTIO';
 
 export interface Reserva {
   id: number;

@@ -1,7 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { EstadoPago, etiquetaMetodo, MetodoPago, Pago, puedePagar } from '../../../core/models/pago.model';
+import {
+  EstadoPago,
+  etiquetaMetodo,
+  MetodoPago,
+  Pago,
+  puedePagar,
+} from '../../../core/models/pago.model';
 import { PagosService } from '../../../core/services/pagos.service';
 import { ComprobantePago } from '../../../shared/components/comprobante-pago/comprobante-pago';
 import { EstadoPagoBadge } from '../../../shared/components/estado-pago/estado-pago';
@@ -107,12 +113,13 @@ export class AdminPagos {
   }
 
   protected anular(pago: Pago): void {
-    if (!window.confirm(`¿Anular el pago ${pago.codigoComprobante} de ${pago.pacienteNombre}?`)) {
+    const motivo = window.prompt(`Motivo para anular el pago ${pago.codigoComprobante}:`);
+    if (!motivo || !motivo.trim()) {
       return;
     }
 
     this.limpiarMensajes();
-    this.pagosService.anular(pago.id).subscribe({
+    this.pagosService.anular(pago.id, motivo.trim()).subscribe({
       next: (actualizado) => {
         this.reemplazar(actualizado);
         if (this.comprobante()?.id === actualizado.id) {

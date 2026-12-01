@@ -6,23 +6,22 @@
 }
 
 .estado.activo {
-  background: #E3F4E8;
-  color: #1F7A3E;
+  background: #e3f4e8;
+  color: #1f7a3e;
 }
 
 .estado.inactivo {
-  background: #F1E4DC;
-  color: #8A8078;
+  background: #f1e4dc;
+  color: #8a8078;
 }
 
 .tabla-scroll {
   overflow-x: auto;
 }
 
-
 .titulo-form {
   font-size: 20px;
-  color: #B3283D;
+  color: #b3283d;
   margin-bottom: 16px;
 }
 
@@ -44,14 +43,14 @@
 
 .campo label {
   font-size: 14px;
-  color: #2E2A26;
+  color: #2e2a26;
 }
 
-.campo input[type="text"],
-.campo input[type="number"],
+.campo input[type='text'],
+.campo input[type='number'],
 .campo textarea {
   padding: 10px 12px;
-  border: 1px solid #E0D6CE;
+  border: 1px solid #e0d6ce;
   border-radius: 8px;
   font-size: 15px;
   font-family: inherit;
@@ -60,7 +59,7 @@
 .campo input:focus,
 .campo textarea:focus {
   outline: none;
-  border-color: #B3283D;
+  border-color: #b3283d;
 }
 
 .campo-check {
@@ -74,7 +73,7 @@
 }
 
 .error-campo {
-  color: #B3283D;
+  color: #b3283d;
   font-size: 13px;
 }
 
@@ -84,13 +83,13 @@
 }
 
 .btn-secundario {
-  background: #FFFFFF;
-  color: #B3283D;
-  border: 1px solid #B3283D;
+  background: #ffffff;
+  color: #b3283d;
+  border: 1px solid #b3283d;
 }
 
 .btn-secundario:hover {
-  background: #F1E4DC;
+  background: #f1e4dc;
 }
 
 .btn-chico {
@@ -104,10 +103,7 @@
 }
 
 .exito {
-  color: #1F7A3E;
+  color: #1f7a3e;
   font-size: 14px;
   margin-top: 16px;
 }
-
-
-

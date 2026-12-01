@@ -20,7 +20,7 @@
 }
 
 .notificacion-nueva {
-  border-left-color: #B3283D;
+  border-left-color: #b3283d;
 }
 
 .notificacion h2 {
@@ -33,7 +33,7 @@
 }
 
 .notificacion small {
-  color: #8A8078;
+  color: #8a8078;
 }
 
 .insignia {
@@ -42,8 +42,8 @@
   margin-left: 8px;
   padding: 1px 7px;
   border-radius: 999px;
-  background: #FFFFFF;
-  color: #B3283D;
+  background: #ffffff;
+  color: #b3283d;
   font-size: 12px;
   font-weight: 700;
   text-align: center;

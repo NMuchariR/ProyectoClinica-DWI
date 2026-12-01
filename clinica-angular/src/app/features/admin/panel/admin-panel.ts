@@ -9,6 +9,7 @@ const ETIQUETAS_ESTADO: Record<string, string> = {
   PENDIENTE: 'Pendiente',
   ATENDIDA: 'Atendida',
   CANCELADA: 'Cancelada',
+  NO_ASISTIO: 'No asistió',
 };
 
 function maximo(filas: Conteo[]): number {
