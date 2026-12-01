@@ -10,3 +10,4 @@ select*from medicos;
 select*from pagos;
 select*from notificaciones;
 select*from atenciones;
+-- Proyecto final: base de datos de la clinica
